@@ -68,6 +68,16 @@ External behaviour only: rendered HTML, visible text and titles, link
 destinations, and observable interactions (clicks, navigation). Never assert
 on CSS property values, markup structure minutiae, or script internals.
 
+One carve-out, for visual-contract tests (the styling-fixes spec's table and
+Tag pill contracts): computed styles may be asserted only relationally —
+against the site's own design tokens (border token, code-background token) or
+against another element — never against literal values. Assert that a Tag
+pill's font size equals the Site nav link's font size, not that it is
+`0.875rem`; assert that a table cell's border matches the border token, not a
+hex code. The relation is the contract; the literal is not. Everything that
+is not a visual contract stays under the doctrine above: no CSS property
+values.
+
 ## Expectation styles (built-HTML seam)
 
 Two expectation styles are in use, deliberately:
@@ -209,3 +219,22 @@ Rows for the gutter-and-favicon amendment (direct maintainer request):
 | --- | --- |
 | `full-width-layout.spec.ts` — the side gutter matches the gap between the nav bar and the page title | maintainer request (side gutters as wide as the nav-to-title gap) |
 | `site-nav.spec.ts` — the site favicon sits before the nav title | maintainer request (the site favicon before the nav title) |
+Rows for the styling-fixes spec's markdown tables (the Covers column names
+the spec slug to keep the ticket numbers unambiguous):
+
+| Test | Covers |
+| --- | --- |
+| `markdown-tables.spec.ts` — a wide table never makes the page drift sideways at phone width | styling-fixes ticket 02 checklist item 4; user stories 5, 6 |
+| `markdown-tables.spec.ts` — every column of a wide table is reachable by scrolling its own region | styling-fixes ticket 02 checklist items 4, 5 (semantics guarded by the role-based table and header locators); user stories 5, 7, 15 |
+| `markdown-tables.spec.ts` — a wide code block keeps scrolling inside its own element and the page never drifts | styling-fixes ticket 02 checklist item 7; user story 11 |
+| `markdown-tables.spec.ts` — table cells carry grid borders and zebra stripes tied to the site's own design tokens | styling-fixes ticket 02 checklist items 1, 3; user stories 1, 3 |
+| `markdown-tables.spec.ts` — the table borders and zebra stripes hold in dark mode too | styling-fixes ticket 02 checklist item 6; user story 9 |
+
+Rows for the styling-fixes spec's tag pills (the Covers column names the
+spec slug to keep the ticket numbers unambiguous):
+
+| Test | Covers |
+| --- | --- |
+| `tag-pills.spec.ts` — a Tag pill in post metadata renders at the same scale as a Site nav link | styling-fixes ticket 03 checklist items 1, 3; user stories 12, 13 |
+| `tag-pills.spec.ts` — Tag pills in listings render at the same scale as a Site nav link | styling-fixes ticket 03 checklist items 1, 3; user story 13 |
+| `tag-pills.spec.ts` — Tag pills on tag pages render at the same scale as a Site nav link | styling-fixes ticket 03 checklist items 1, 3; user story 13 |

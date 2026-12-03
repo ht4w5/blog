@@ -159,6 +159,45 @@ hr {
   margin: 2em 0;
 }
 
+/* Markdown tables (styling-fixes ticket 02): a collapsed grid of border-
+   token lines with code-background zebra stripes on even body rows — both
+   existing tokens, so the three-layer theme system colours tables in light
+   and dark mode with no new tokens and no theme-block additions. The
+   `.table-scroll` wrapper (added by the rehype plugin in astro.config.mjs)
+   mirrors `pre`: a wide table scrolls horizontally inside its own region,
+   so nothing around it drifts sideways and the post-content region's
+   overflow suppression stays as it is. The table keeps the body reading
+   size — no table-specific font size. */
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1em 0;
+}
+
+table {
+  border-collapse: collapse;
+  /* Natural width keeps dense rows scannable across their columns; small
+     tables still fill the region. Anything wider overflows into the
+     wrapper's own horizontal scroll. */
+  width: max-content;
+  min-width: 100%;
+}
+
+th,
+td {
+  border: 1px solid var(--color-border);
+  padding: 0.35rem 0.75rem;
+}
+
+th {
+  font-weight: bold;
+  text-align: left;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--color-code-bg);
+}
+
 /* Visually hidden but still announced to screen readers (standard clip
    pattern). Anything inside — e.g. the footnote heading's autolink anchor —
    is hidden with it. */
@@ -452,7 +491,7 @@ hr {
 
 .tag-pill {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-family: var(--font-mono);
   color: hsl(var(--hue, 0) 40% 35%);
 }

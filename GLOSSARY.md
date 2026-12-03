@@ -41,6 +41,10 @@ _Avoid_: header, navbar, menu
 The generated list of a post's h2 and h3 headings, shown as a sticky right rail on wide screens and above the post content on narrow screens, with its entries always expanded under a plain static Contents label.
 _Avoid_: TOC widget, outline, sidebar
 
+**Tag pill**:
+The tag label attached to a post, also shown in listings and on tag pages, linking to that tag's post list.
+_Avoid_: tag link, tag chip, tag badge
+
 **Blogroll**:
 The page listing other people's blogs.
 _Avoid_: links page, friends page, blog directory
