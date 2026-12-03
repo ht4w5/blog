@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { blogrollEntries } from '../data/blogroll';
 import { externalLinkAttrs } from '../utils/links';
+import { letterAvatar } from '../utils/letter-avatar';
 
 // Blogroll links follow the shared external-link policy (src/utils/links.ts):
 // a blog's absolute address opens in a new tab with safe rel attributes.
@@ -9,30 +10,33 @@ import { externalLinkAttrs } from '../utils/links';
 
 <BaseLayout title="Blogroll" description="Other people's blogs, worth pointing at.">
   <h1>Blogroll</h1>
+  <p>Collection of other people's blogs.</p>
 
   <!-- Blogroll entries reuse the post-list look; order comes from the data
-       file. Title and entries, nothing else — no intro copy. An entry's
-       avatar renders beside its name, before the name link; an entry without
-       an avatar renders text-only, with no placeholder. -->
+       file. Title, tagline, and entries, nothing else. An entry's avatar is
+       large and sits to the left of the name and the description; an entry
+       without an avatar of its own leads with a generated initial tile. -->
   <ul class="post-list">
     {
       blogrollEntries.map((entry) => (
-        <li class="post-item">
-          {entry.avatar && (
-            // Plain <img> like the button wall: any address an image element
-            // can load, remote or this site's own static assets, no image
-            // processing. Deliberately not a Button.
-            <img
-              class="blogroll-avatar"
-              src={entry.avatar}
-              alt={entry.name}
-              width="24"
-              height="24"
-              loading="lazy"
-            />
-          )}
-          <a class="blogroll-name" href={entry.link} {...externalLinkAttrs(entry.link)}>{entry.name}</a> <span class="post-excerpt">{new URL(entry.link).host}</span>
-          <p class="post-excerpt">{entry.description}</p>
+        <li class="post-item blogroll-entry">
+          {/* Plain <img> like the button wall: the entry's own avatar — any
+              address an image element can load, remote or this site's own
+              static assets, no image processing — or a generated initial tile
+              (utils/letter-avatar.ts) when it has none. Deliberately not a
+              Button. */}
+          <img
+            class:list={['blogroll-avatar', { 'blogroll-avatar--generated': !entry.avatar }]}
+            src={entry.avatar ?? letterAvatar(entry.name)}
+            alt={entry.name}
+            width="54"
+            height="54"
+            loading="lazy"
+          />
+          <div class="blogroll-body">
+            <a class="blogroll-name" href={entry.link} {...externalLinkAttrs(entry.link)}>{entry.name}</a>
+            <p class="post-excerpt">{entry.description}</p>
+          </div>
         </li>
       ))
     }

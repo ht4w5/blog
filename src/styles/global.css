@@ -314,15 +314,35 @@ hr {
   color: var(--color-accent);
 }
 
-/* Blogroll entry avatars sit beside the name: small, square, and uniformly
-   rounded so the list reads as one tidy unit. */
+/* Blogroll entries lead with their avatar: large, square, and uniformly
+   rounded, sitting to the left of the name and description. The body's flex
+   basis lets it wrap under the avatar on the narrowest phones. */
+.blogroll-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.blogroll-body {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+/* The avatar's top lines up with the entry title's cap height. */
 .blogroll-avatar {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 3.375rem;
+  height: 3.375rem;
   object-fit: cover;
-  border-radius: 0.25rem;
-  vertical-align: text-bottom;
-  margin-right: 0.4rem;
+  border-radius: 0.375rem;
+  flex-shrink: 0;
+  margin-top: 0.475rem;
+}
+
+/* Generated initial tiles are sharp-cornered; a supplied avatar image keeps
+   the rounded look. */
+.blogroll-avatar--generated {
+  border-radius: 0;
 }
 
 .post-date {
@@ -410,7 +430,7 @@ hr {
   display: inline-flex;
   gap: 0.35rem;
   flex-wrap: wrap;
-  margin-top: 0.35rem;
+  margin-top: 0.475rem;
 }
 
 .tag-pill {

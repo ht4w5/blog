@@ -171,9 +171,9 @@ ticket numbers unambiguous):
 
 | Test | Covers |
 | --- | --- |
-| `blogroll.test.mjs` — the blogroll page shows only its heading, Blogroll, and its entries — no intro copy | blogroll ticket 02 checklist item 2 |
-| `blogroll.test.mjs` — blogroll entries render in data-file order with the name as the link text, the host beside the name, and the description below | blogroll ticket 02 checklist item 3 |
+| `blogroll.test.mjs` — the blogroll page shows its heading, Blogroll, a one-line tagline under it, and its entries — nothing else | post-review maintainer feedback (tagline under the title) |
+| `blogroll.test.mjs` — blogroll entries render in data-file order with the name as the link text and the description below | blogroll ticket 02 checklist item 3 (destination host removed post-review) |
 | `blogroll.test.mjs` — site nav shows [blogroll] linking to the blogroll on representative pages | blogroll ticket 02 checklist item 1 |
-| `blogroll.test.mjs` — an entry with an avatar shows it beside its name, lazy-loaded, with the blog's name as alt text | blogroll ticket 03 checklist item 1 |
-| `blogroll.test.mjs` — an entry without an avatar renders text-only, with no placeholder image | blogroll ticket 03 checklist item 2 |
+| `blogroll.test.mjs` — an entry with its own avatar image shows it large and lazy-loaded, ahead of its name and description, with the blog's name as alt text | post-review maintainer feedback (large leading avatar) |
+| `blogroll.test.mjs` — an entry without an avatar image gets a generated initial avatar: the first letter of its name, with the blog's name as alt text | post-review maintainer feedback (generated initial avatars) |
 | `blogroll.test.mjs` — blogroll links open safely in a new tab | blogroll ticket 02 checklist item 3 |

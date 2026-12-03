@@ -159,3 +159,8 @@ people's blogs.
 ## Comments
 
 - Implemented on `blogroll-integration`; tickets 01–03 all resolved. Two-axis code review (Standards + Spec) run against `main`; findings fixed in `e510f40`. Adjudications and suppressions: the ticket-02 checklist's "exactly one heading" was followed over the spec's "each entry's heading" wording — entries are not heading elements (`.blogroll-name` styled anchor mirrors the post-item look); the avatar `loading`/dimension assertions kept despite the markup-minutiae bar because the tickets explicitly checklist lazy-loading and square; the hoisted `escapeHtml` gained apostrophe escaping (needed generalization); a pre-existing stale-expectation repair (`b3c4169`) rides along to keep `pnpm test` green, and the literal post-list test constants it touches remain a drift risk the data-derived style (story 24) should eventually retire.
+- Post-review maintainer amendments (applied after close-out): a one-line tagline "Collection of other people's blogs." sits under the page title — revising the no-intro-copy decision — and an entry's avatar is large and sits to the left of the name and the description — revising avatar-beside-name. Tests and traceability rows updated; Covers recorded as post-review maintainer feedback.
+- Post-review maintainer amendments (second pass): the destination host text beside
+  each name was removed, and an entry without its own avatar now leads with a generated
+  initial tile (the name's first letter in white on a name-derived color, inline SVG) instead
+  of rendering text-only — revising user stories 8 and 11.

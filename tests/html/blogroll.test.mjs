@@ -22,6 +22,13 @@ import { blogrollEntries } from '../../src/data/blogroll.ts';
 // rendering contract (order, name links, hosts, descriptions) stays under
 // test.
 
+// The page's one-line tagline, under the title.
+const TAGLINE = "Collection of other people's blogs.";
+
+// An avatar leads its entry — large enough to be the entry's lead image,
+// not an inline favicon. Dimensions are in px (the width/height attributes).
+const MIN_LEAD_AVATAR = 48;
+
 // The entry's span of the page: from its start to the next entry (or the
 // list's end).
 function entrySpan(html, anchorIndex) {
@@ -33,25 +40,23 @@ function entrySpan(html, anchorIndex) {
   };
 }
 
-test('the blogroll page shows only its heading, Blogroll, and its entries — no intro copy', async () => {
+test('the blogroll page shows its heading, Blogroll, a one-line tagline under it, and its entries — nothing else', async () => {
   const html = await loadBuiltPage('blogroll/index.html');
 
   // Exactly one heading on the page: the page title, `Blogroll`.
   const headings = [...html.matchAll(/<h[1-6][^>]*>([^<]*)<\/h[1-6]>/g)].map((m) => m[1].trim());
   assert.deepEqual(headings, ['Blogroll'], 'the page should render exactly one heading, Blogroll');
 
-  // The page's own content is the heading and the entries in data-file order,
-  // nothing else — the entries contribute their name, destination host, and
-  // description as visible text.
+  // The page's own content is the heading, the one-line tagline under it,
+  // and the entries in data-file order, nothing else — the entries
+  // contribute their name and description as visible text.
   const main = html.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? '';
-  const entries = blogrollEntries.map((entry) =>
-    `${entry.name} ${new URL(entry.link).host} ${entry.description}`,
-  );
-  const expected = ['Blogroll', ...entries].join(' ').replace(/\s+/g, ' ').trim();
+  const entries = blogrollEntries.map((entry) => `${entry.name} ${entry.description}`);
+  const expected = ['Blogroll', TAGLINE, ...entries].join(' ').replace(/\s+/g, ' ').trim();
   assert.equal(visibleText(main), expected);
 });
 
-test('blogroll entries render in data-file order with the name as the link text, the host beside the name, and the description below', async () => {
+test('blogroll entries render in data-file order with the name as the link text and the description below', async () => {
   const html = await loadBuiltPage('blogroll/index.html');
 
   // Each entry's name is the link text, pointing at the blog itself.
@@ -69,22 +74,16 @@ test('blogroll entries render in data-file order with the name as the link text,
     );
   }
 
-  // Per entry: the destination host shows beside the name, the description
-  // below — both before the next entry.
+  // Per entry: the description shows below the name — before the next entry.
   for (let i = 0; i < blogrollEntries.length; i++) {
     const entry = blogrollEntries[i];
     const nameEnd = html.indexOf('</a>', anchors[i].index) + '</a>'.length;
     const nextIndex = i + 1 < anchors.length ? anchors[i + 1].index : html.length;
 
-    const hostPos = html.indexOf(escapeHtml(new URL(entry.link).host), nameEnd);
-    assert.ok(
-      hostPos !== -1 && hostPos < nextIndex,
-      `entry ${entry.name} should show its host beside the name, before the next entry`,
-    );
-    const descriptionPos = html.indexOf(escapeHtml(entry.description), hostPos);
+    const descriptionPos = html.indexOf(escapeHtml(entry.description), nameEnd);
     assert.ok(
       descriptionPos !== -1 && descriptionPos < nextIndex,
-      `entry ${entry.name} should show its description below the host, before the next entry`,
+      `entry ${entry.name} should show its description below the name, before the next entry`,
     );
   }
 });
@@ -110,7 +109,7 @@ test('site nav shows [blogroll] linking to the blogroll on representative pages'
   }
 });
 
-test("an entry with an avatar shows it beside its name, lazy-loaded, with the blog's name as alt text", async () => {
+test("an entry with its own avatar image shows it large and lazy-loaded, ahead of its name and description, with the blog's name as alt text", async () => {
   const html = await loadBuiltPage('blogroll/index.html');
   const withAvatar = blogrollEntries.filter((entry) => entry.avatar);
   // Both avatar contracts need a live example in the collection to be
@@ -123,12 +122,17 @@ test("an entry with an avatar shows it beside its name, lazy-loaded, with the bl
     const avatar = images(html).find((img) => img.src === entry.avatar);
     assert.ok(avatar, `entry ${entry.name} should show its avatar`);
 
-    // The avatar sits beside the name: in the entry's name line, before the
-    // name link.
+    // The avatar leads the entry: ahead of the name link and of the
+    // description.
     const { start: entryStart } = entrySpan(html, anchor.index);
     assert.ok(
       entryStart < avatar.index && avatar.index < anchor.index,
-      `entry ${entry.name} should show its avatar beside the name`,
+      `entry ${entry.name} should show its avatar ahead of the name`,
+    );
+    const descriptionPos = html.indexOf(escapeHtml(entry.description), anchor.index);
+    assert.ok(
+      descriptionPos !== -1 && avatar.index < descriptionPos,
+      `entry ${entry.name} should show its avatar ahead of the description`,
     );
 
     assert.equal(
@@ -138,34 +142,60 @@ test("an entry with an avatar shows it beside its name, lazy-loaded, with the bl
     );
     assert.equal(attr(avatar.tag, 'loading'), 'lazy', `avatar of ${entry.name} loads lazily`);
 
-    // Square: equal width and height dimensions. Small and uniformly
-    // rounded are visual traits — CSS lives outside this seam.
+    // Large, square: equal width and height dimensions big enough to lead
+    // the entry, not an inline favicon. Uniformly rounded is a visual
+    // trait — CSS lives outside this seam.
     assert.ok(avatar.width, `the avatar of ${entry.name} carries its dimensions`);
     assert.equal(avatar.width, avatar.height, `the avatar of ${entry.name} is square`);
+    assert.ok(
+      Number(avatar.width) >= MIN_LEAD_AVATAR,
+      `the avatar of ${entry.name} is large (>= ${MIN_LEAD_AVATAR}px)`,
+    );
   }
 });
 
-test('an entry without an avatar renders text-only, with no placeholder image', async () => {
+test("an entry without an avatar image gets a generated initial avatar: the first letter of its name, with the blog's name as alt text", async () => {
   const html = await loadBuiltPage('blogroll/index.html');
   const withoutAvatar = blogrollEntries.filter((entry) => !entry.avatar);
-  // Both avatar contracts need a live example in the collection to be
-  // covered — keep at least one entry without an avatar, or retire this test.
-  assert.ok(withoutAvatar.length > 0, 'the collection holds at least one entry without an avatar');
+  // The generated-avatar contract needs a live example in the collection to
+  // be covered — keep at least one entry without its own avatar, or retire
+  // this test.
+  assert.ok(withoutAvatar.length > 0, 'the collection holds at least one entry without its own avatar');
 
   const pageImages = images(html);
   for (const entry of withoutAvatar) {
     const anchor = findEntryAnchor(html, entry.name, entry.link);
     assert.ok(anchor, `entry ${entry.name} should be the link text for ${entry.link}`);
 
-    // The entry's span of the page — from its start to the next entry (or the
-    // list's end) — holds no image at all: no placeholder box, nothing.
+    // The entry's span of the page holds exactly one image: the generated
+    // initial tile.
     const { start: entryStart, end: entryEnd } = entrySpan(html, anchor.index);
     const inEntry = pageImages.filter((img) => entryStart < img.index && img.index < entryEnd);
-    assert.deepEqual(
-      inEntry.map((img) => img.tag),
-      [],
-      `entry ${entry.name} renders text-only, with no placeholder image`,
+    assert.equal(inEntry.length, 1, `entry ${entry.name} shows exactly one image`);
+    const [avatar] = inEntry;
+
+    // The image is generated (nothing fetched) and carries the first letter
+    // of the blog's name.
+    assert.ok(
+      avatar.src.startsWith('data:image/svg+xml'),
+      `entry ${entry.name} shows a generated image`,
     );
+    const firstLetter = [...entry.name.trim()][0].toLocaleUpperCase();
+    assert.ok(
+      decodeURIComponent(avatar.src).includes(`>${firstLetter}<`),
+      `entry ${entry.name} shows its initial, ${firstLetter}, in the generated avatar`,
+    );
+
+    assert.equal(
+      decodeEntities(avatar.alt),
+      entry.name,
+      `the generated avatar of ${entry.name} carries the blog's name as alt text`,
+    );
+
+    // Lazy-loaded and square, like every entry avatar.
+    assert.equal(attr(avatar.tag, 'loading'), 'lazy', `generated avatar of ${entry.name} loads lazily`);
+    assert.ok(avatar.width, `the generated avatar of ${entry.name} carries its dimensions`);
+    assert.equal(avatar.width, avatar.height, `the generated avatar of ${entry.name} is square`);
   }
 });
 
