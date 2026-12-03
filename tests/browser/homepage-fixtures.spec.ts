@@ -28,7 +28,7 @@ const NEWEST_TEN = Array.from({ length: 10 }, (_, i) => fixtureTitle(FIXTURE_COU
 
 // The site's own published posts that ride along with the fixtures in the
 // complete list.
-const REAL_POST_COUNT = 3;
+const REAL_POST_COUNT = 4;
 
 let site: FixtureSite | undefined;
 

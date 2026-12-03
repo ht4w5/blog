@@ -10,6 +10,7 @@ import { attr, links, visibleText } from './helpers.mjs';
 
 // The site's published posts, in the newest-first order the archive shows.
 const POSTS = [
+  '/blog/nginx-variable-language-summary',
   '/blog/why-you-need-mut-without-modifying-the-value',
   '/blog/pooling-slices-in-go-without-extra-allocations',
   '/blog/hello-world',

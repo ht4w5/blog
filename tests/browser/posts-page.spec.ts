@@ -13,6 +13,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { box, isBelow, LAYOUT_SLACK, DESKTOP, PHONE, postLinks } from './helpers';
 
 // The site's three posts, in the newest-first order the archive shows.
+const NGINX_POST = 'Nginx Variable Language Summary';
 const MUT_POST = 'Why you need "mut" even when you\'re not modifying the value';
 const POOLING_POST = 'Pooling slices in Go without extra allocations';
 const HELLO_POST = 'Test';
@@ -30,10 +31,11 @@ test('the posts page shows the Posts heading and the complete post list newest f
   await expect(heading(page)).toBeVisible();
 
   const links = postLinks(page);
-  await expect(links).toHaveCount(3);
-  await expect(links.nth(0)).toHaveText(MUT_POST);
-  await expect(links.nth(1)).toHaveText(POOLING_POST);
-  await expect(links.nth(2)).toHaveText(HELLO_POST);
+  await expect(links).toHaveCount(4);
+  await expect(links.nth(0)).toHaveText(NGINX_POST);
+  await expect(links.nth(1)).toHaveText(MUT_POST);
+  await expect(links.nth(2)).toHaveText(POOLING_POST);
+  await expect(links.nth(3)).toHaveText(HELLO_POST);
 });
 
 test('the filter bar spans the content width beneath the heading as bracketed plain text, and the input carries the placeholder and an accessible label', async ({
