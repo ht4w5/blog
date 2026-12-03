@@ -4,6 +4,34 @@ import { unified } from '@astrojs/markdown-remark';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 
+// Styling-fixes ticket 02: wrap every emitted markdown table in a
+// horizontal scroll region, the way `pre` already scrolls inside its own
+// element. The wrapper is a plain div so the table keeps its semantics for
+// assistive tech (making the table element itself the scroll block strips
+// them), and a wide table never pushes the page sideways or gets clipped
+// by the post-content region's overflow suppression. Hand-walked tree:
+// no unist utility is available in this pipeline.
+function rehypeWrapTables() {
+  return (tree) => {
+    const wrapTables = (node) => {
+      if (!node.children) return;
+      node.children.forEach((child, i) => {
+        if (child.type === 'element' && child.tagName === 'table') {
+          node.children[i] = {
+            type: 'element',
+            tagName: 'div',
+            properties: { className: ['table-scroll'] },
+            children: [child],
+          };
+        } else {
+          wrapTables(child);
+        }
+      });
+    };
+    wrapTables(tree);
+  };
+}
+
 export default defineConfig({
   site: 'https://ht4w5.github.io',
   output: 'static',
@@ -21,6 +49,7 @@ export default defineConfig({
           properties: { className: ['heading-anchor'] },
           content: { type: 'text', value: '#' },
         }],
+        rehypeWrapTables,
       ],
     }),
   },
