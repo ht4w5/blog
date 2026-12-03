@@ -11,7 +11,6 @@
   --color-muted: #666;
   --font-body: 'Noto Serif', 'Noto Serif SC', Georgia, serif;
   --font-mono: 'Noto Sans Mono', 'Courier New', Consolas, monospace;
-  --max-width: 960px;
   --badge-height: 20px; /* shields.io / README-style badge height */
 }
 
@@ -176,10 +175,9 @@ hr {
   border: 0;
 }
 
-/* Layout */
+/* Layout — no width limit: page bodies and the nav stretch to the whole
+   window (guarded by tests/browser/full-width-layout.spec.ts). */
 .container {
-  max-width: var(--max-width);
-  margin: 0 auto;
   padding: 0 1rem;
 }
 
@@ -687,7 +685,6 @@ hr {
 .post-layout article {
   flex: 1;
   min-width: 0;
-  max-width: 720px;
   width: 100%;
   overflow-x: auto;
 }

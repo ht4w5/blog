@@ -195,3 +195,10 @@ directory and blogroll):
 | `list-filter.spec.ts` — without JavaScript the blogroll page is the plain complete list with no filter control | post-review maintainer feedback (filter box on the list pages) |
 | `site-directory.test.mjs` — the built site directory ships the filter bar hidden for its script to reveal | post-review maintainer feedback (filter box on the list pages) |
 | `blogroll.test.mjs` — the built blogroll page ships the filter bar hidden for its script to reveal | post-review maintainer feedback (filter box on the list pages) |
+
+Rows for the full-width layout change (direct maintainer request, no spec):
+
+| Test | Covers |
+| --- | --- |
+| `full-width-layout.spec.ts` — page bodies stretch to the whole window — their width tracks the window as it grows | maintainer request (remove the width limit on all page bodies) |
+| `full-width-layout.spec.ts` — the nav bar stretches to the whole window — the title-to-bracket span tracks the window as it grows | maintainer request (remove the width limit on the nav bar — title, nav links) |
