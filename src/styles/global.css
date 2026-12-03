@@ -314,6 +314,17 @@ hr {
   color: var(--color-accent);
 }
 
+/* Blogroll entry avatars sit beside the name: small, square, and uniformly
+   rounded so the list reads as one tidy unit. */
+.blogroll-avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: cover;
+  border-radius: 0.25rem;
+  vertical-align: text-bottom;
+  margin-right: 0.4rem;
+}
+
 .post-date {
   font-family: var(--font-mono);
   font-size: 0.85rem;

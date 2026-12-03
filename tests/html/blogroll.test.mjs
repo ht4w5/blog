@@ -5,7 +5,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadBuiltPage } from './load-page.mjs';
-import { visibleText, escapeHtml, findEntryAnchor, assertOpensSafelyInNewTab } from './helpers.mjs';
+import {
+  visibleText,
+  escapeHtml,
+  decodeEntities,
+  attr,
+  findEntryAnchor,
+  images,
+  assertOpensSafelyInNewTab,
+} from './helpers.mjs';
 import { blogrollEntries } from '../../src/data/blogroll.ts';
 
 // The data file is the maintainer-facing interface for the blogroll:
@@ -75,6 +83,67 @@ test('header nav shows [blogroll] linking to the blogroll on representative page
   for (const page of pages) {
     const html = await loadBuiltPage(page);
     assert.match(html, /<a href="\/blogroll">\[blogroll\]<\/a>/, `${page} should link [blogroll] to /blogroll`);
+  }
+});
+
+test("an entry with an avatar shows it beside its name, lazy-loaded, with the blog's name as alt text", async () => {
+  const html = await loadBuiltPage('blogroll/index.html');
+  const withAvatar = blogrollEntries.filter((entry) => entry.avatar);
+  // Both avatar contracts need a live example in the collection to be
+  // covered — keep at least one entry with an avatar, or retire this test.
+  assert.ok(withAvatar.length > 0, 'the collection holds at least one entry with an avatar');
+
+  for (const entry of withAvatar) {
+    const anchor = findEntryAnchor(html, entry.name, entry.link);
+    assert.ok(anchor, `entry ${entry.name} should be the link text for ${entry.link}`);
+    const avatar = images(html).find((img) => img.src === entry.avatar);
+    assert.ok(avatar, `entry ${entry.name} should show its avatar`);
+
+    // The avatar sits beside the name: in the entry's name line, before the
+    // name link.
+    const entryStart = html.lastIndexOf('<li', anchor.index);
+    assert.ok(
+      entryStart < avatar.index && avatar.index < anchor.index,
+      `entry ${entry.name} should show its avatar beside the name`,
+    );
+
+    assert.equal(
+      decodeEntities(avatar.alt),
+      entry.name,
+      `the avatar of ${entry.name} carries the blog's name as alt text`,
+    );
+    assert.equal(attr(avatar.tag, 'loading'), 'lazy', `avatar of ${entry.name} loads lazily`);
+
+    // Square: equal width and height dimensions. Small and uniformly
+    // rounded are visual traits — CSS lives outside this seam.
+    assert.ok(avatar.width, `the avatar of ${entry.name} carries its dimensions`);
+    assert.equal(avatar.width, avatar.height, `the avatar of ${entry.name} is square`);
+  }
+});
+
+test('an entry without an avatar renders text-only, with no placeholder image', async () => {
+  const html = await loadBuiltPage('blogroll/index.html');
+  const withoutAvatar = blogrollEntries.filter((entry) => !entry.avatar);
+  // Both avatar contracts need a live example in the collection to be
+  // covered — keep at least one entry without an avatar, or retire this test.
+  assert.ok(withoutAvatar.length > 0, 'the collection holds at least one entry without an avatar');
+
+  const pageImages = images(html);
+  for (const entry of withoutAvatar) {
+    const anchor = findEntryAnchor(html, entry.name, entry.link);
+    assert.ok(anchor, `entry ${entry.name} should be the link text for ${entry.link}`);
+
+    // The entry's span of the page — from its start to the next entry (or the
+    // list's end) — holds no image at all: no placeholder box, nothing.
+    const entryStart = html.lastIndexOf('<li', anchor.index);
+    const nextEntryStart = html.indexOf('<li', anchor.index);
+    const entryEnd = nextEntryStart === -1 ? html.indexOf('</ul>', anchor.index) : nextEntryStart;
+    const inEntry = pageImages.filter((img) => entryStart < img.index && img.index < entryEnd);
+    assert.deepEqual(
+      inEntry.map((img) => img.tag),
+      [],
+      `entry ${entry.name} renders text-only, with no placeholder image`,
+    );
   }
 });
 
