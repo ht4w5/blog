@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { blogrollEntries } from '../data/blogroll';
+import { externalLinkAttrs } from '../utils/links';
+
+// Blogroll links follow the shared external-link policy (src/utils/links.ts):
+// a blog's absolute address opens in a new tab with safe rel attributes.
+---
+
+<BaseLayout title="Blogroll" description="Other people's blogs, worth pointing at.">
+  <h1>Blogroll</h1>
+
+  <!-- Blogroll entries reuse the post-list look; order comes from the data
+       file. Title and entries, nothing else — no intro copy. -->
+  <ul class="post-list">
+    {
+      blogrollEntries.map((entry) => (
+        <li class="post-item">
+          <a class="blogroll-name" href={entry.link} {...externalLinkAttrs(entry.link)}>{entry.name}</a> <span class="post-excerpt">{new URL(entry.link).host}</span>
+          <p class="post-excerpt">{entry.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
