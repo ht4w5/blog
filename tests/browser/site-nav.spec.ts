@@ -1,11 +1,12 @@
 // Site nav (nav-posts-search ticket 04): the site nav is a tidy bracket bar —
-// [home], [posts], [about], [tags], [dirs], [feed], then the theme toggle as
-// the final bracket item — with the site title at the left and the whole
-// bracket group at the right on desktop, and two deliberate rows (site title,
-// then the wrappable bracket links) on phones. The old embedded search widget
-// is gone. Assert only what a visitor observes: visible elements, on-screen
-// arrangement (bounding boxes), tap outcomes, and accessibility state — never
-// CSS values, markup minutiae, or script internals.
+// [home], [posts], [about], [tags], [dirs], [blogroll], [feed], then the
+// theme toggle as the final bracket item — with the site title at the left
+// and the whole bracket group at the right on desktop, and two deliberate
+// rows (site title, then the wrappable bracket links) on phones. The old
+// embedded search widget is gone. Assert only what a visitor observes:
+// visible elements, on-screen arrangement (bounding boxes), tap outcomes,
+// and accessibility state — never CSS values, markup minutiae, or script
+// internals.
 import { test, expect, type Page } from '@playwright/test';
 import { box, boxes, isBelow, overlapsVertically, LAYOUT_SLACK, DESKTOP } from './helpers';
 
@@ -15,6 +16,7 @@ const NAV_LINKS = [
   { name: '[about]', href: '/about' },
   { name: '[tags]', href: '/tags' },
   { name: '[dirs]', href: '/dirs' },
+  { name: '[blogroll]', href: '/blogroll' },
   { name: '[feed]', href: '/feed.xml' },
 ] as const;
 
@@ -27,7 +29,7 @@ const navParts = (page: Page) => ({
   toggle: page.getByRole('button', { name: /theme/i }),
 });
 
-test('the bracket links are home, posts, about, tags, dirs, feed, then the theme toggle', async ({
+test('the bracket links are home, posts, about, tags, dirs, blogroll, feed, then the theme toggle', async ({
   page,
 }) => {
   await page.setViewportSize(DESKTOP);

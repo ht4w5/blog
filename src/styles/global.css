@@ -302,6 +302,18 @@ hr {
   color: var(--color-accent);
 }
 
+/* Blogroll entry name lines carry the post-item heading's link look without
+   a heading element: the blogroll page's only heading is its title. */
+.blogroll-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.blogroll-name:hover {
+  color: var(--color-accent);
+}
+
 .post-date {
   font-family: var(--font-mono);
   font-size: 0.85rem;

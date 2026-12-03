@@ -13,13 +13,15 @@ export function attr(tag, name) {
   return tag.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1] ?? null;
 }
 
-/** Escape text for matching against the rendered HTML source. */
+/** Escape text for matching against the rendered HTML source, following
+ * the build's escaping (apostrophes become entities too). */
 export function escapeHtml(text) {
   return text
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
 }
 
 export function decodeEntities(text) {
