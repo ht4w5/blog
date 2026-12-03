@@ -23,12 +23,6 @@ export const blogrollEntries = [
   {
     name: 'huizm',
     link: 'https://huizm.cn',
-    description: "Zeming Hui's homepage and blog.",
-  },
-  {
-    name: 'Julia Evans',
-    link: 'https://jvns.ca',
-    description: "Julia Evans' blog about systems programming and debugging.",
-    avatar: 'https://jvns.ca/favicon.ico',
+    description: "Huizm's homepage.",
   },
 ] satisfies BlogrollEntry[];
