@@ -157,7 +157,7 @@ mobile-nav-toc spec are listed again with their nav-posts-search coverage:
 | `homepage-fixtures.spec.ts` — a request for a page-2 URL returns the site 404 page | nav-posts-search ticket 03 checklist item 3 |
 | `homepage-fixtures.spec.ts` — the [all posts] link opens the complete list, including the capped posts | nav-posts-search ticket 03 checklist items 1–2 |
 | `homepage-fixtures.spec.ts` — tag pages still paginate: a tag with more than 20 posts keeps its page 2 | nav-posts-search ticket 03 checklist item 4 |
-| `site-nav.spec.ts` — the bracket links are home, posts, about, tags, dirs, feed, then the theme toggle | nav-posts-search ticket 04 checklist item 1 |
+| `site-nav.spec.ts` — the bracket links are home, posts, about, tags, dirs, blogroll, feed, then the theme toggle | nav-posts-search ticket 04 checklist item 1 |
 | `site-nav.spec.ts` — the theme toggle label mirrors the mode through the cycle and the state persists | nav-posts-search ticket 04 checklist item 2 |
 | `site-nav.spec.ts` — the theme toggle sits level with the bracket links | post-review maintainer feedback (toggle alignment) |
 | `site-nav.spec.ts` — the site nav stays on one line on desktop: site title left, bracket group right | nav-posts-search ticket 04 checklist item 3 |
@@ -165,3 +165,15 @@ mobile-nav-toc spec are listed again with their nav-posts-search coverage:
 | `site-nav.spec.ts` — the bracket nav links wrap rather than overflow on the narrowest phones | nav-posts-search ticket 04 checklist item 4 |
 | `site-nav.spec.ts` — no search input or results dropdown is present in the nav at any viewport | nav-posts-search ticket 04 checklist item 5 |
 | `site-nav.spec.ts` — the nav links and theme toggle are reachable in reading order and operable with the keyboard | nav-posts-search user story 26 |
+
+Rows for the blogroll spec (the Covers column names the spec slug to keep the
+ticket numbers unambiguous):
+
+| Test | Covers |
+| --- | --- |
+| `blogroll.test.mjs` — the blogroll page shows only its heading, Blogroll, and its entries — no intro copy | blogroll ticket 02 checklist item 2 |
+| `blogroll.test.mjs` — blogroll entries render in data-file order with the name as the link text, the host beside the name, and the description below | blogroll ticket 02 checklist item 3 |
+| `blogroll.test.mjs` — site nav shows [blogroll] linking to the blogroll on representative pages | blogroll ticket 02 checklist item 1 |
+| `blogroll.test.mjs` — an entry with an avatar shows it beside its name, lazy-loaded, with the blog's name as alt text | blogroll ticket 03 checklist item 1 |
+| `blogroll.test.mjs` — an entry without an avatar renders text-only, with no placeholder image | blogroll ticket 03 checklist item 2 |
+| `blogroll.test.mjs` — blogroll links open safely in a new tab | blogroll ticket 02 checklist item 3 |

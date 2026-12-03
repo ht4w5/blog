@@ -10,6 +10,7 @@ import {
   escapeHtml,
   decodeEntities,
   attr,
+  anchors,
   findEntryAnchor,
   images,
   assertOpensSafelyInNewTab,
@@ -20,6 +21,17 @@ import { blogrollEntries } from '../../src/data/blogroll.ts';
 // expectations derive from it, so data-file edits stay data-only while the
 // rendering contract (order, name links, hosts, descriptions) stays under
 // test.
+
+// The entry's span of the page: from its start to the next entry (or the
+// list's end).
+function entrySpan(html, anchorIndex) {
+  const start = html.lastIndexOf('<li', anchorIndex);
+  const nextEntryStart = html.indexOf('<li', anchorIndex);
+  return {
+    start,
+    end: nextEntryStart === -1 ? html.indexOf('</ul>', anchorIndex) : nextEntryStart,
+  };
+}
 
 test('the blogroll page shows only its heading, Blogroll, and its entries — no intro copy', async () => {
   const html = await loadBuiltPage('blogroll/index.html');
@@ -77,12 +89,24 @@ test('blogroll entries render in data-file order with the name as the link text,
   }
 });
 
-test('header nav shows [blogroll] linking to the blogroll on representative pages', async () => {
+test('site nav shows [blogroll] linking to the blogroll on representative pages', async () => {
   const pages = ['index.html', 'about/index.html', 'blog/hello-world/index.html'];
 
   for (const page of pages) {
     const html = await loadBuiltPage(page);
-    assert.match(html, /<a href="\/blogroll">\[blogroll\]<\/a>/, `${page} should link [blogroll] to /blogroll`);
+    const byLabel = (label) => anchors(html).find((a) => visibleText(a.inner) === label);
+    const dirs = byLabel('[dirs]');
+    const blogroll = byLabel('[blogroll]');
+    const feed = byLabel('[feed]');
+
+    assert.ok(blogroll, `${page} should show a [blogroll] link`);
+    assert.equal(attr(blogroll.attrs, 'href'), '/blogroll', `${page} should link [blogroll] to /blogroll`);
+    assert.ok(dirs && feed, `${page} should show [dirs] and [feed] in the nav`);
+    // In place: [blogroll] sits between [dirs] and [feed] in document order.
+    assert.ok(
+      dirs.index < blogroll.index && blogroll.index < feed.index,
+      `${page} should show [blogroll] in place between [dirs] and [feed]`,
+    );
   }
 });
 
@@ -101,7 +125,7 @@ test("an entry with an avatar shows it beside its name, lazy-loaded, with the bl
 
     // The avatar sits beside the name: in the entry's name line, before the
     // name link.
-    const entryStart = html.lastIndexOf('<li', anchor.index);
+    const { start: entryStart } = entrySpan(html, anchor.index);
     assert.ok(
       entryStart < avatar.index && avatar.index < anchor.index,
       `entry ${entry.name} should show its avatar beside the name`,
@@ -135,9 +159,7 @@ test('an entry without an avatar renders text-only, with no placeholder image', 
 
     // The entry's span of the page — from its start to the next entry (or the
     // list's end) — holds no image at all: no placeholder box, nothing.
-    const entryStart = html.lastIndexOf('<li', anchor.index);
-    const nextEntryStart = html.indexOf('<li', anchor.index);
-    const entryEnd = nextEntryStart === -1 ? html.indexOf('</ul>', anchor.index) : nextEntryStart;
+    const { start: entryStart, end: entryEnd } = entrySpan(html, anchor.index);
     const inEntry = pageImages.filter((img) => entryStart < img.index && img.index < entryEnd);
     assert.deepEqual(
       inEntry.map((img) => img.tag),
