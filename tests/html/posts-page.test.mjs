@@ -8,9 +8,12 @@ import assert from 'node:assert/strict';
 import { loadBuiltPage } from './load-page.mjs';
 import { attr, links, visibleText } from './helpers.mjs';
 
-// The site's two posts, in the newest-first order the archive shows.
-const NEWEST_POST = '/blog/pooling-slices-in-go-without-extra-allocations';
-const OLDEST_POST = '/blog/hello-world';
+// The site's published posts, in the newest-first order the archive shows.
+const POSTS = [
+  '/blog/why-you-need-mut-without-modifying-the-value',
+  '/blog/pooling-slices-in-go-without-extra-allocations',
+  '/blog/hello-world',
+];
 
 test('the built posts page ships the filter bar hidden for its script to reveal', async () => {
   const html = await loadBuiltPage('posts/index.html');
@@ -39,7 +42,7 @@ test('the built posts page contains the complete post list newest first and no v
   // Every post's link, newest first, as the archive's plain list.
   assert.deepEqual(
     links(html).map((link) => link.href).filter((href) => href.startsWith('/blog/')),
-    [NEWEST_POST, OLDEST_POST]
+    POSTS
   );
 
   // The empty-result line is pre-rendered but ships hidden — only the script

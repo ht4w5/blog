@@ -12,9 +12,10 @@
 import { test, expect, type Page } from '@playwright/test';
 import { box, isBelow, LAYOUT_SLACK, DESKTOP, PHONE, postLinks } from './helpers';
 
-// The site's two posts, in the newest-first order the archive shows.
-const NEWEST_POST = 'Pooling slices in Go without extra allocations';
-const OLDEST_POST = 'Test';
+// The site's three posts, in the newest-first order the archive shows.
+const MUT_POST = 'Why you need "mut" even when you\'re not modifying the value';
+const POOLING_POST = 'Pooling slices in Go without extra allocations';
+const HELLO_POST = 'Test';
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1, name: 'Posts' });
 const filter = (page: Page) => page.getByRole('textbox', { name: 'Filter posts' });
@@ -29,9 +30,10 @@ test('the posts page shows the Posts heading and the complete post list newest f
   await expect(heading(page)).toBeVisible();
 
   const links = postLinks(page);
-  await expect(links).toHaveCount(2);
-  await expect(links.nth(0)).toHaveText(NEWEST_POST);
-  await expect(links.nth(1)).toHaveText(OLDEST_POST);
+  await expect(links).toHaveCount(3);
+  await expect(links.nth(0)).toHaveText(MUT_POST);
+  await expect(links.nth(1)).toHaveText(POOLING_POST);
+  await expect(links.nth(2)).toHaveText(HELLO_POST);
 });
 
 test('the filter bar spans the content width beneath the heading as bracketed plain text, and the input carries the placeholder and an accessible label', async ({
@@ -101,36 +103,36 @@ test('typing filters the list instantly and fuzzily over titles, tags, and excer
   page,
 }) => {
   await page.goto('/posts');
-  const newest = page.getByRole('link', { name: NEWEST_POST, exact: true });
-  const oldest = page.getByRole('link', { name: OLDEST_POST, exact: true });
+  const pooling = page.getByRole('link', { name: POOLING_POST, exact: true });
+  const hello = page.getByRole('link', { name: HELLO_POST, exact: true });
 
   // No submit anywhere: typing alone filters. Each query is a typo of a
   // detail of one post — the matching is fuzzy over all three fields.
   await filter(page).fill('poolng'); // title
-  await expect(newest).toBeVisible();
-  await expect(oldest).toBeHidden();
+  await expect(pooling).toBeVisible();
+  await expect(hello).toBeHidden();
 
   await filter(page).fill('optimizaton'); // tag
-  await expect(newest).toBeVisible();
-  await expect(oldest).toBeHidden();
+  await expect(pooling).toBeVisible();
+  await expect(hello).toBeHidden();
 
   await filter(page).fill('descrition'); // excerpt
-  await expect(oldest).toBeVisible();
-  await expect(newest).toBeHidden();
+  await expect(hello).toBeVisible();
+  await expect(pooling).toBeHidden();
 
   // Clearing the input brings the complete list back.
   await filter(page).fill('');
-  await expect(newest).toBeVisible();
-  await expect(oldest).toBeVisible();
+  await expect(pooling).toBeVisible();
+  await expect(hello).toBeVisible();
 });
 
 test('every match stays visible — the filter has no result cap', async ({ page }) => {
   await page.goto('/posts');
 
-  // A query both posts match: the whole result set stays in the list.
+  // A query every post matches: the whole result set stays in the list.
   await filter(page).fill('o');
-  await expect(page.getByRole('link', { name: NEWEST_POST, exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: OLDEST_POST, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: POOLING_POST, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: HELLO_POST, exact: true })).toBeVisible();
 });
 
 test('when nothing matches the list is replaced by a single muted no posts match line', async ({
@@ -142,13 +144,13 @@ test('when nothing matches the list is replaced by a single muted no posts match
   const emptyLine = page.getByText('no posts match', { exact: true });
   await expect(emptyLine).toBeVisible();
   await expect(emptyLine).toHaveCount(1);
-  await expect(page.getByRole('link', { name: NEWEST_POST, exact: true })).toBeHidden();
-  await expect(page.getByRole('link', { name: OLDEST_POST, exact: true })).toBeHidden();
+  await expect(page.getByRole('link', { name: POOLING_POST, exact: true })).toBeHidden();
+  await expect(page.getByRole('link', { name: HELLO_POST, exact: true })).toBeHidden();
 
   // A match again replaces the empty line with the list.
   await filter(page).fill('poolng');
   await expect(emptyLine).toBeHidden();
-  await expect(page.getByRole('link', { name: NEWEST_POST, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: POOLING_POST, exact: true })).toBeVisible();
 });
 
 test('when the search index and the rendered list disagree, an empty list still shows the no posts match line', async ({
@@ -169,30 +171,30 @@ test('when the search index and the rendered list disagree, an empty list still 
   // The query matches only the unrendered index entry: nothing is visible.
   await filter(page).fill('phantom');
   await expect(page.getByText('no posts match', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: NEWEST_POST, exact: true })).toBeHidden();
-  await expect(page.getByRole('link', { name: OLDEST_POST, exact: true })).toBeHidden();
+  await expect(page.getByRole('link', { name: POOLING_POST, exact: true })).toBeHidden();
+  await expect(page.getByRole('link', { name: HELLO_POST, exact: true })).toBeHidden();
 });
 
 test('the filter has no URL state: navigating away or reloading clears it', async ({ page }) => {
   await page.goto('/posts');
-  const newest = page.getByRole('link', { name: NEWEST_POST, exact: true });
-  const oldest = page.getByRole('link', { name: OLDEST_POST, exact: true });
+  const pooling = page.getByRole('link', { name: POOLING_POST, exact: true });
+  const hello = page.getByRole('link', { name: HELLO_POST, exact: true });
 
   await filter(page).fill('poolng');
-  await expect(newest).toBeVisible();
-  await expect(oldest).toBeHidden();
+  await expect(pooling).toBeVisible();
+  await expect(hello).toBeHidden();
   await page.reload();
   await expect(filter(page)).toHaveValue('');
-  await expect(newest).toBeVisible();
-  await expect(oldest).toBeVisible();
+  await expect(pooling).toBeVisible();
+  await expect(hello).toBeVisible();
 
   await filter(page).fill('poolng');
-  await expect(oldest).toBeHidden();
+  await expect(hello).toBeHidden();
   await page.goto('/');
   await page.goto('/posts');
   await expect(filter(page)).toHaveValue('');
-  await expect(newest).toBeVisible();
-  await expect(oldest).toBeVisible();
+  await expect(pooling).toBeVisible();
+  await expect(hello).toBeVisible();
 });
 
 test.describe('without JavaScript', () => {
@@ -202,8 +204,8 @@ test.describe('without JavaScript', () => {
     await page.goto('/posts');
 
     await expect(heading(page)).toBeVisible();
-    await expect(page.getByRole('link', { name: NEWEST_POST, exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: OLDEST_POST, exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: POOLING_POST, exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: HELLO_POST, exact: true })).toBeVisible();
 
     // Nothing reveals the hidden filter — and no empty-result line lies
     // about a filter that cannot run.
