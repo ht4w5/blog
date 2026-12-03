@@ -13,6 +13,15 @@ export function attr(tag, name) {
   return tag.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1] ?? null;
 }
 
+/** Escape text for matching against the rendered HTML source. */
+export function escapeHtml(text) {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
 export function decodeEntities(text) {
   return text
     .replace(/&lt;/g, '<')
@@ -55,6 +64,26 @@ export function links(html) {
     href: attr(a.attrs, 'href'),
     index: a.index,
   }));
+}
+
+/**
+ * Find an entry's link in the built HTML: the anchor whose visible text is
+ * exactly `label` and whose href is `href`. The site directory labels its
+ * entries with the URL itself (label and href are the same); a list with
+ * display-name labels passes the name as `label`. Returns the anchor's
+ * document position and attributes, or null when there is no such anchor.
+ */
+export function findEntryAnchor(html, label, href) {
+  for (const match of html.matchAll(/<a\s([^>]*)>([^<]*)<\/a>/g)) {
+    const [, attrs, text] = match;
+    if (
+      text.trim() === escapeHtml(label) &&
+      attrs.includes(`href="${escapeHtml(href)}"`)
+    ) {
+      return { index: match.index, attrs };
+    }
+  }
+  return null;
 }
 
 /** Every element id on the page. */
