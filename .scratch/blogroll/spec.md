@@ -1,6 +1,6 @@
 # Spec: Blogroll — a page of links to other people's blogs
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 ## Problem Statement
 
@@ -155,3 +155,7 @@ people's blogs.
   that line sharp is why the entry link type forbids root-relative paths.
 - The maintainer experience is intentionally identical to the site directory: one
   data-file edit adds, removes, or reorders a blogroll entry.
+
+## Comments
+
+- Implemented on `blogroll-integration`; tickets 01–03 all resolved. Two-axis code review (Standards + Spec) run against `main`; findings fixed in `e510f40`. Adjudications and suppressions: the ticket-02 checklist's "exactly one heading" was followed over the spec's "each entry's heading" wording — entries are not heading elements (`.blogroll-name` styled anchor mirrors the post-item look); the avatar `loading`/dimension assertions kept despite the markup-minutiae bar because the tickets explicitly checklist lazy-loading and square; the hoisted `escapeHtml` gained apostrophe escaping (needed generalization); a pre-existing stale-expectation repair (`b3c4169`) rides along to keep `pnpm test` green, and the literal post-list test constants it touches remain a drift risk the data-derived style (story 24) should eventually retire.
