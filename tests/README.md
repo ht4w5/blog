@@ -177,3 +177,21 @@ ticket numbers unambiguous):
 | `blogroll.test.mjs` — an entry with its own avatar image shows it large and lazy-loaded, ahead of its name and description, with the blog's name as alt text | post-review maintainer feedback (large leading avatar) |
 | `blogroll.test.mjs` — an entry without an avatar image gets a generated initial avatar: the first letter of its name, with the blog's name as alt text | post-review maintainer feedback (generated initial avatars) |
 | `blogroll.test.mjs` — blogroll links open safely in a new tab | blogroll ticket 02 checklist item 3 |
+
+Rows for the list-filter amendment (the posts page's filter box on the site
+directory and blogroll):
+
+| Test | Covers |
+| --- | --- |
+| `list-filter.spec.ts` — the site directory page shows its filter box with the placeholder and an accessible label | post-review maintainer feedback (filter box on the list pages) |
+| `list-filter.spec.ts` — the blogroll page shows its filter box with the placeholder and an accessible label | post-review maintainer feedback (filter box on the list pages) |
+| `list-filter.spec.ts` — typing fuzzily filters the site directory list instantly — a typo still finds its entry | post-review maintainer feedback (filter box on the list pages) |
+| `list-filter.spec.ts` — typing fuzzily filters the blogroll list instantly — a typo still finds its entry | post-review maintainer feedback (filter box on the list pages) |
+| `list-filter.spec.ts` — clearing the site directory filter restores the complete list | post-review maintainer feedback (filter box on the list pages) |
+| `list-filter.spec.ts` — clearing the blogroll filter restores the complete list | post-review maintainer feedback (filter box on the list pages) |
+| `list-filter.spec.ts` — when nothing matches, the site directory list is replaced by a single muted empty-result line | post-review maintainer feedback (filter box on the list pages) |
+| `list-filter.spec.ts` — when nothing matches, the blogroll list is replaced by a single muted empty-result line | post-review maintainer feedback (filter box on the list pages) |
+| `list-filter.spec.ts` — without JavaScript the site directory page is the plain complete list with no filter control | post-review maintainer feedback (filter box on the list pages) |
+| `list-filter.spec.ts` — without JavaScript the blogroll page is the plain complete list with no filter control | post-review maintainer feedback (filter box on the list pages) |
+| `site-directory.test.mjs` — the built site directory ships the filter bar hidden for its script to reveal | post-review maintainer feedback (filter box on the list pages) |
+| `blogroll.test.mjs` — the built blogroll page ships the filter bar hidden for its script to reveal | post-review maintainer feedback (filter box on the list pages) |

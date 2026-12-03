@@ -20,7 +20,7 @@ test('the built posts page ships the filter bar hidden for its script to reveal'
 
   // The bar wraps the input and carries the brackets; hidden on the bar hides
   // the whole control.
-  const barTag = html.match(/<span[^>]*class="posts-filter-bar"[^>]*>/)?.[0];
+  const barTag = html.match(/<span[^>]*class="filter-bar"[^>]*>/)?.[0];
   assert.ok(barTag, 'the filter bar is rendered on the posts page');
 
   // Without JavaScript nothing reveals it, so a visitor never sees a dead
@@ -30,7 +30,7 @@ test('the built posts page ships the filter bar hidden for its script to reveal'
     `the filter bar ships hidden: ${barTag}`
   );
 
-  const inputTag = html.match(/<input[^>]*class="posts-filter"[^>]*>/)?.[0];
+  const inputTag = html.match(/<input[^>]*class="filter-input"[^>]*>/)?.[0];
   assert.ok(inputTag, 'the filter input is rendered inside the bar');
   assert.equal(attr(inputTag, 'placeholder'), 'filter posts');
   assert.equal(attr(inputTag, 'aria-label'), 'Filter posts');
@@ -47,11 +47,11 @@ test('the built posts page contains the complete post list newest first and no v
 
   // The empty-result line is pre-rendered but ships hidden — only the script
   // may show it, and only when the filter matches nothing.
-  const emptyLineTag = html.match(/<[^>]*class="no-posts-match"[^>]*>/)?.[0];
+  const emptyLineTag = html.match(/<[^>]*class="no-match"[^>]*>/)?.[0];
   assert.ok(emptyLineTag, 'the empty-result line is rendered on the posts page');
   assert.ok(
     /(^|\s)hidden(\s|=|>|\/)/.test(emptyLineTag),
     `the empty-result line ships hidden: ${emptyLineTag}`
   );
-  assert.match(visibleText(html), /no posts match/);
+  assert.match(html, /no posts match/);
 });

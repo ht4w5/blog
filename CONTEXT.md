@@ -92,7 +92,7 @@ Edit `src/data/about.md` to customize your about page content. It is rendered by
 - **Markdown posts** with frontmatter validation
 - **Syntax highlighting** for code blocks
 - **Tags** with filtered tag pages
-- **Posts page** with a fuzzy filter powered by the Fuse.js search index
+- **Posts page** with a fuzzy filter powered by the Fuse.js search index; the site directory and blogroll carry the same fuzzy filter (scripts/list-filter.ts) over their own entries
 - **RSS feed** at `/feed.xml` with auto-discovery
 - **Homepage** showing the 10 most recent posts, with the full list at `/posts`; tag pages keep numbered pagination at 20 posts per page
 - **Draft support** for work-in-progress posts

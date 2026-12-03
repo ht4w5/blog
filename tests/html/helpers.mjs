@@ -35,17 +35,55 @@ export function decodeEntities(text) {
 }
 
 /**
- * The text a visitor sees: markup, comments, and script/style contents
- * removed, entities decoded, whitespace collapsed and trimmed. Use it to
- * find or count visible text in document order.
+ * Drop subtrees the markup hides with the `hidden` attribute: a visitor
+ * never sees them even though the markup carries them.
+ */
+function stripHidden(html) {
+  const VOID = new Set([
+    'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+    'link', 'meta', 'param', 'source', 'track', 'wbr',
+  ]);
+  const tagRe = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
+  let out = '';
+  let cursor = 0;
+  let hiddenDepth = 0;
+  const stack = [];
+  for (const m of html.matchAll(tagRe)) {
+    // Keep text and tags of visible subtrees; drop whole hidden subtrees.
+    if (hiddenDepth === 0) out += html.slice(cursor, m.index + m[0].length);
+    cursor = m.index + m[0].length;
+    const [, closing, tag, attrs] = m;
+    const hidden = /(^|\s)hidden(\s|=|$|\/)/.test(attrs);
+    if (closing) {
+      const open = stack.pop();
+      if (open?.hidden) hiddenDepth--;
+    } else {
+      stack.push({ hidden });
+      if (hidden) hiddenDepth++;
+      if (VOID.has(tag.toLowerCase()) || m[0].endsWith('/>')) {
+        const open = stack.pop();
+        if (open?.hidden) hiddenDepth--;
+      }
+    }
+  }
+  if (hiddenDepth === 0) out += html.slice(cursor);
+  return out;
+}
+
+/**
+ * The text a visitor sees: markup, comments, script/style contents, and
+ * markup-hidden (`hidden` attribute) subtrees removed, entities decoded,
+ * whitespace collapsed and trimmed. Use it to find or count visible text in
+ * document order.
  */
 export function visibleText(html) {
   return decodeEntities(
-    html
-      .replace(/<!--[\s\S]*?-->/g, ' ')
-      .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<[^>]*>/g, ' ')
+    stripHidden(
+      html
+        .replace(/<!--[\s\S]*?-->/g, ' ')
+        .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    ).replace(/<[^>]*>/g, ' ')
   )
     .replace(/\s+/g, ' ')
     .trim();

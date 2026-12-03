@@ -208,3 +208,29 @@ test('blogroll links open safely in a new tab', async () => {
     assertOpensSafelyInNewTab(anchor.attrs, `blogroll entry ${entry.name}`);
   }
 });
+
+test('the built blogroll page ships the filter bar hidden for its script to reveal', async () => {
+  const html = await loadBuiltPage('blogroll/index.html');
+
+  // The bar wraps the input and carries the brackets; hidden on the bar hides
+  // the whole control. Without JavaScript nothing reveals it, so a visitor
+  // never sees a dead filter control.
+  const barTag = html.match(/<span[^>]*class="filter-bar"[^>]*>/)?.[0];
+  assert.ok(barTag, 'the filter bar is rendered on the blogroll page');
+  assert.ok(/(^|\s)hidden(\s|=|>|\/)/.test(barTag), `the filter bar ships hidden: ${barTag}`);
+
+  const inputTag = html.match(/<input[^>]*class="filter-input"[^>]*>/)?.[0];
+  assert.ok(inputTag, 'the filter input is rendered inside the bar');
+  assert.equal(attr(inputTag, 'placeholder'), 'filter blogs');
+  assert.equal(attr(inputTag, 'aria-label'), 'Filter blogs');
+
+  // The empty-result line is pre-rendered but ships hidden — only the script
+  // may show it, and only when the filter matches nothing.
+  const emptyLineTag = html.match(/<[^>]*class="no-match"[^>]*>/)?.[0];
+  assert.ok(emptyLineTag, 'the empty-result line is rendered on the blogroll page');
+  assert.ok(
+    /(^|\s)hidden(\s|=|>|\/)/.test(emptyLineTag),
+    `the empty-result line ships hidden: ${emptyLineTag}`
+  );
+  assert.match(html, /no blogs match/);
+});

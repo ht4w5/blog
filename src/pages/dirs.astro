@@ -13,6 +13,21 @@ import { externalLinkAttrs } from '../utils/links';
     Additional hosted directories.
   </p>
 
+  {/* Ships hidden: the filtering script below reveals it as its first act,
+      so a visitor without JavaScript gets the plain complete list and no dead
+      filter control. The bar is the nav links' plain-text-with-brackets
+      style: literal brackets around a plain input. */}
+  <span class="filter-bar" hidden><span>[</span><input
+    type="text"
+    class="filter-input"
+    placeholder="filter dirs"
+    aria-label="Filter dirs"
+  /><span>]</span></span>
+
+  {/* Pre-rendered empty-result line, hidden by default: the filtering script
+      shows it in place of the list when nothing matches. */}
+  <p class="no-match" hidden>no dirs match</p>
+
   <!-- Site directory entries reuse the post-list look; each label is the
        entry's URL in monospace. Order comes from the data file. -->
   <ul class="post-list">
@@ -28,3 +43,34 @@ import { externalLinkAttrs } from '../utils/links';
     }
   </ul>
 </BaseLayout>
+
+<script>
+  // The site directory's filter box — the posts page's filter
+  // (nav-posts-search ticket 01) on this list, built on the shared
+  // list-filter widget (scripts/list-filter.ts). Matching is fuzzy over each
+  // entry's URL label and its description, at the posts filter's threshold.
+  import { setupListFilter, fuzzySearcher } from '../scripts/list-filter';
+
+  const bar = document.querySelector<HTMLElement>('.filter-bar');
+  const input = document.querySelector<HTMLInputElement>('.filter-input');
+  const list = document.querySelector<HTMLElement>('.post-list');
+  const noMatch = document.querySelector<HTMLElement>('.no-match');
+
+  if (bar && input && list && noMatch) {
+    const entries = [...document.querySelectorAll<HTMLElement>('.post-item')].map((el, i) => ({
+      el,
+      id: String(i),
+      label: el.querySelector('a')?.textContent?.trim() ?? '',
+      description: el.querySelector('p')?.textContent?.trim() ?? '',
+    }));
+
+    setupListFilter({
+      bar,
+      input,
+      list,
+      noMatch,
+      entries,
+      search: fuzzySearcher(entries, ['label', 'description']),
+    });
+  }
+</script>

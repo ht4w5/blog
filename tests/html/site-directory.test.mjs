@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadBuiltPage } from './load-page.mjs';
-import { assertOpensSafelyInNewTab, escapeHtml, findEntryAnchor } from './helpers.mjs';
+import { assertOpensSafelyInNewTab, attr, escapeHtml, findEntryAnchor } from './helpers.mjs';
 import { directoryEntries } from '../../src/data/site-directory.ts';
 
 // The data file is the maintainer-facing interface for the site directory:
@@ -71,4 +71,30 @@ test('header nav shows [dirs] linking to the site directory on representative pa
     const html = await loadBuiltPage(page);
     assert.match(html, /<a href="\/dirs">\[dirs\]<\/a>/, `${page} should link [dirs] to /dirs`);
   }
+});
+
+test('the built site directory ships the filter bar hidden for its script to reveal', async () => {
+  const html = await loadBuiltPage('dirs/index.html');
+
+  // The bar wraps the input and carries the brackets; hidden on the bar hides
+  // the whole control. Without JavaScript nothing reveals it, so a visitor
+  // never sees a dead filter control.
+  const barTag = html.match(/<span[^>]*class="filter-bar"[^>]*>/)?.[0];
+  assert.ok(barTag, 'the filter bar is rendered on the site directory');
+  assert.ok(/(^|\s)hidden(\s|=|>|\/)/.test(barTag), `the filter bar ships hidden: ${barTag}`);
+
+  const inputTag = html.match(/<input[^>]*class="filter-input"[^>]*>/)?.[0];
+  assert.ok(inputTag, 'the filter input is rendered inside the bar');
+  assert.equal(attr(inputTag, 'placeholder'), 'filter dirs');
+  assert.equal(attr(inputTag, 'aria-label'), 'Filter dirs');
+
+  // The empty-result line is pre-rendered but ships hidden — only the script
+  // may show it, and only when the filter matches nothing.
+  const emptyLineTag = html.match(/<[^>]*class="no-match"[^>]*>/)?.[0];
+  assert.ok(emptyLineTag, 'the empty-result line is rendered on the site directory');
+  assert.ok(
+    /(^|\s)hidden(\s|=|>|\/)/.test(emptyLineTag),
+    `the empty-result line ships hidden: ${emptyLineTag}`
+  );
+  assert.match(html, /no dirs match/);
 });

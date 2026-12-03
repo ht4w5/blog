@@ -164,3 +164,9 @@ people's blogs.
   each name was removed, and an entry without its own avatar now leads with a generated
   initial tile (the name's first letter in white on a name-derived color, inline SVG) instead
   of rendering text-only — revising user stories 8 and 11.
+- Post-review maintainer amendments (third pass): the posts page's filter box now sits
+  on the blogroll too (and on the site directory) — fuzzy over each entry's name and
+  description, no-JS plain list preserved — revising the Out-of-Scope line about
+  filtering. The blogroll still stays out of the search index: the filter matches over
+  the page's own entries (scripts/list-filter.ts), not /search-index.json. The avatar's
+  flex layout needed a [hidden] rule so the filter can really hide an entry.

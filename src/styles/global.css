@@ -329,6 +329,12 @@ hr {
   min-width: 0;
 }
 
+/* `display: flex` would out-specify the hidden attribute's UA display:none;
+   re-assert it so the shared list filter can really hide an entry. */
+.blogroll-entry[hidden] {
+  display: none;
+}
+
 /* The avatar's top lines up with the entry title's cap height. */
 .blogroll-avatar {
   width: 3.375rem;
@@ -375,12 +381,13 @@ hr {
   color: var(--color-accent);
 }
 
-/* Posts page filter — the nav links' plain-text-with-brackets style (literal
+/* List filter — the filter box shared by the posts, site directory, and
+   blogroll pages: the nav links' plain-text-with-brackets style (literal
    brackets, mono, muted), not a form-control box: one text line spanning the
    content width. The bar ships hidden and is revealed by its script so the
    no-JS page is a plain list; the muted empty-result line follows the same
    contract. */
-.posts-filter-bar {
+.filter-bar {
   display: flex;
   align-items: center;
   width: 100%;
@@ -393,18 +400,18 @@ hr {
 
 /* `display: flex` would out-specify the hidden attribute's UA display:none;
    re-assert it so the bar really ships hidden for the no-JS page. */
-.posts-filter-bar[hidden] {
+.filter-bar[hidden] {
   display: none;
 }
 
 /* Like a hovered nav link, the whole bracket bar answers the caret — and it
    is the focus indication: the input's default ring reads as a floating box
    around plain text and is removed below. */
-.posts-filter-bar:focus-within {
+.filter-bar:focus-within {
   color: var(--color-accent);
 }
 
-.posts-filter {
+.filter-input {
   /* Sized to its text by the page's script (placeholder width when empty). */
   min-width: 0;
   max-width: 100%;
@@ -416,12 +423,12 @@ hr {
   outline: none;
 }
 
-.posts-filter::placeholder {
+.filter-input::placeholder {
   color: var(--color-muted);
   opacity: 1;
 }
 
-.no-posts-match {
+.no-match {
   color: var(--color-muted);
 }
 
