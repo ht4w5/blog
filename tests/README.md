@@ -68,6 +68,16 @@ External behaviour only: rendered HTML, visible text and titles, link
 destinations, and observable interactions (clicks, navigation). Never assert
 on CSS property values, markup structure minutiae, or script internals.
 
+One carve-out, for visual-contract tests (the styling-fixes spec's table and
+Tag pill contracts): computed styles may be asserted only relationally —
+against the site's own design tokens (border token, code-background token) or
+against another element — never against literal values. Assert that a Tag
+pill's font size equals the Site nav link's font size, not that it is
+`0.875rem`; assert that a table cell's border matches the border token, not a
+hex code. The relation is the contract; the literal is not. Everything that
+is not a visual contract stays under the doctrine above: no CSS property
+values.
+
 ## Expectation styles (built-HTML seam)
 
 Two expectation styles are in use, deliberately:
