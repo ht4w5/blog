@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { generateExcerpt } from '../../utils/excerpt';
-import { tagHue } from '../../utils/tag-color';
+import { seedHue } from '../../utils/hue';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('blog')).filter((post) => !post.data.draft);
@@ -101,7 +101,7 @@ const pageNumbers = generatePageNumbers(currentPage, totalPages);
               {post.data.tags.length > 0 && (
                 <div class="tag-pills">
                   {post.data.tags.map((t) => (
-                    <a href={`/tags/${t}`} class="tag-pill" style={`--hue: ${tagHue(t)}`}>{t}</a>
+                    <a href={`/tags/${t}`} class="tag-pill" style={`--hue: ${seedHue(t)}`}>{t}</a>
                   ))}
                 </div>
               )}

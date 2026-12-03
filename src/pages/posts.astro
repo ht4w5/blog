@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { generateExcerpt } from '../utils/excerpt';
-import { tagHue } from '../utils/tag-color';
+import { seedHue } from '../utils/hue';
 
 const posts = (await getCollection('blog'))
   .filter((post) => !post.data.draft)
@@ -39,7 +39,7 @@ const posts = (await getCollection('blog'))
           {post.data.tags.length > 0 && (
             <div class="tag-pills">
               {post.data.tags.map((tag) => (
-                <a href={`/tags/${tag}`} class="tag-pill" style={`--hue: ${tagHue(tag)}`}>{tag}</a>
+                <a href={`/tags/${tag}`} class="tag-pill" style={`--hue: ${seedHue(tag)}`}>{tag}</a>
               ))}
             </div>
           )}
