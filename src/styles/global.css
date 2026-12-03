@@ -442,7 +442,7 @@ hr {
 
 .tag-pill {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-family: var(--font-mono);
   color: hsl(var(--hue, 0) 40% 35%);
 }

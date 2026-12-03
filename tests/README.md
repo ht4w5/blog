@@ -205,3 +205,12 @@ directory and blogroll):
 | `list-filter.spec.ts` — without JavaScript the blogroll page is the plain complete list with no filter control | post-review maintainer feedback (filter box on the list pages) |
 | `site-directory.test.mjs` — the built site directory ships the filter bar hidden for its script to reveal | post-review maintainer feedback (filter box on the list pages) |
 | `blogroll.test.mjs` — the built blogroll page ships the filter bar hidden for its script to reveal | post-review maintainer feedback (filter box on the list pages) |
+
+Rows for the styling-fixes spec (the Covers column names the spec slug to
+keep the ticket numbers unambiguous):
+
+| Test | Covers |
+| --- | --- |
+| `tag-pills.spec.ts` — a Tag pill in post metadata renders at the same scale as a Site nav link | styling-fixes ticket 03 checklist items 1, 3; user stories 12, 13 |
+| `tag-pills.spec.ts` — Tag pills in listings render at the same scale as a Site nav link | styling-fixes ticket 03 checklist items 1, 3; user story 13 |
+| `tag-pills.spec.ts` — Tag pills on tag pages render at the same scale as a Site nav link | styling-fixes ticket 03 checklist items 1, 3; user story 13 |
