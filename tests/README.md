@@ -202,3 +202,10 @@ Rows for the full-width layout change (direct maintainer request, no spec):
 | --- | --- |
 | `full-width-layout.spec.ts` — page bodies stretch to the whole window — their width tracks the window as it grows | maintainer request (remove the width limit on all page bodies) |
 | `full-width-layout.spec.ts` — the nav bar stretches to the whole window — the title-to-bracket span tracks the window as it grows | maintainer request (remove the width limit on the nav bar — title, nav links) |
+
+Rows for the gutter-and-favicon amendment (direct maintainer request):
+
+| Test | Covers |
+| --- | --- |
+| `full-width-layout.spec.ts` — the side gutter matches the gap between the nav bar and the page title | maintainer request (side gutters as wide as the nav-to-title gap) |
+| `site-nav.spec.ts` — the site favicon sits before the nav title | maintainer request (the site favicon before the nav title) |

@@ -11,6 +11,7 @@ test('built homepage shows the site title to visitors', async () => {
   // Visible in the browser tab.
   assert.match(html, /<title>Home - ht4w5<\/title>/);
 
-  // Visible as the site title link in the header.
-  assert.match(html, /<a href="\/">ht4w5<\/a>/);
+  // Visible as the site title link in the header — the favicon may lead the
+  // text inside the link.
+  assert.match(html, /<a href="\/">(?:<[^>]+>)*ht4w5<\/a>/);
 });

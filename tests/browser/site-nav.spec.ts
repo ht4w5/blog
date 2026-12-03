@@ -8,7 +8,7 @@
 // and accessibility state — never CSS values, markup minutiae, or script
 // internals.
 import { test, expect, type Page } from '@playwright/test';
-import { box, boxes, isBelow, overlapsVertically, LAYOUT_SLACK, DESKTOP } from './helpers';
+import { box, boxes, isBelow, isWithin, overlapsVertically, LAYOUT_SLACK, DESKTOP } from './helpers';
 
 const NAV_LINKS = [
   { name: '[home]', href: '/' },
@@ -233,4 +233,21 @@ test('the nav links and theme toggle are reachable in reading order and operable
   await expect(
     page.getByRole('button', { name: 'Change theme (currently light)' })
   ).toHaveText('light');
+});
+
+test('the site favicon sits before the nav title', async ({ page }) => {
+  await page.setViewportSize(DESKTOP);
+  await page.goto('/');
+  const { title } = navParts(page);
+  // The favicon is the decorative image inside the title link — with an empty
+  // alt it is presentational and has no role to locate by (like `pre`), so its
+  // element identity is the locator.
+  const favicon = title.locator('img');
+  await expect(favicon).toBeVisible();
+  const icon = await box(favicon);
+  const link = await box(title);
+  // Before the title text: hugging the link's left end on the title's row.
+  expect(icon.x).toBeLessThanOrEqual(link.x + LAYOUT_SLACK);
+  expect(overlapsVertically(icon, link)).toBe(true);
+  expect(isWithin(icon, link)).toBe(true);
 });

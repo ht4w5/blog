@@ -59,3 +59,17 @@ test('the nav bar stretches to the whole window — the title-to-bracket span tr
     `nav bar span ${narrow}px→${wide}px does not track the window (${GROWTH}px growth)`,
   ).toBe(true);
 });
+
+test('the side gutter matches the gap between the nav bar and the page title', async ({ page }) => {
+  for (const path of ['/posts', '/about', '/tags', '/blogroll']) {
+    await page.goto(path);
+    const nav = await box(page.getByRole('navigation').first());
+    const title = await box(page.getByRole('heading', { level: 1 }));
+    const gutter = title.x;
+    const gap = title.y - (nav.y + nav.height);
+    expect(
+      Math.abs(gutter - gap),
+      `${path}: side gutter ${gutter}px does not match the nav-to-title gap ${gap}px`,
+    ).toBeLessThanOrEqual(LAYOUT_SLACK);
+  }
+});

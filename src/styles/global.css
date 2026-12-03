@@ -176,9 +176,10 @@ hr {
 }
 
 /* Layout — no width limit: page bodies and the nav stretch to the whole
-   window (guarded by tests/browser/full-width-layout.spec.ts). */
+   window (guarded by tests/browser/full-width-layout.spec.ts). The side
+   gutter mirrors the gap between the nav bar and a page title. */
 .container {
-  padding: 0 1rem;
+  padding: 0 2.625rem;
 }
 
 /* Nav */
@@ -201,8 +202,19 @@ hr {
 }
 
 .site-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--color-text);
   text-decoration: none;
+}
+
+/* The favicon as the logo mark ahead of the title text — decorative (empty
+   alt), so the title link's accessible name stays the site title. Sized to
+   the title's own scale. */
+.site-icon {
+  height: 1em;
+  width: 1em;
 }
 
 .site-title a:hover {
