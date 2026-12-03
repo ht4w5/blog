@@ -10,6 +10,20 @@ export const DESKTOP = { width: 1280, height: 800 };
 /** The spec-pinned phone viewport. */
 export const PHONE = { width: 375, height: 812 };
 
+/**
+ * The pinned nginx post the styling-fixes specs read their tables and Tag
+ * pills from — hardcoded-literal fixture content, shared so the specs agree
+ * on which post is under contract.
+ */
+export const POST_URL = '/blog/nginx-variable-language-summary';
+
+/**
+ * The pinned nginx post's tags as the pills render them — hardcoded content
+ * in the hardcoded-literal expectation style: the regression contracts are
+ * the tables' readability and the pills' scale, not the content.
+ */
+export const POST_TAGS = ['[Nginx]', '[Sysadmin]'];
+
 /** The post-entry links of a rendered post list, in list order. */
 export const postLinks = (page: Page) => page.getByRole('heading', { level: 2 }).getByRole('link');
 
