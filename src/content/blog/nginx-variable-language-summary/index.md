@@ -8,7 +8,7 @@ draft: true
 
 >Pinned to Nginx `1.31.10`. Source: https://nginx.org/en/docs.
 
->This list was generated with an LLM and marked fields are verified by me.
+>This list was collected with an LLM and marked fields are verified by me.
 
 ## Example Request
 
@@ -22,8 +22,8 @@ GET /photos/%63at.jpg?size=small HTTP/1.1 from 203.0.113.7:53442 to www.example.
 | Name | Meaning | Since | Example | Manually Verified |
 |---|---|---|---|---|
 | `$request` | full original request line | - | `GET /photos/%63at.jpg?size=small HTTP/1.1` | false |
-| `$request_method` | request method | - | `GET` | false |
-| `$uri` / `$document_uri` | current URI, normalized (mutable) | - | `/photos/cat.jpg` | false |
+| `$request_method` | request method | - | `GET` | true |
+| `$uri` / `$document_uri` | current URI, normalized (mutable) | - | `/photos/cat.jpg` | true |
 | `$args` / `$query_string` | query arguments | - | `size=small` | false |
 | `$arg_name` | value of one query argument | - | `$arg_size` -> `small` | false |
 | `$is_args` | `?` if arguments present | - | `?` | false |
@@ -33,16 +33,16 @@ GET /photos/%63at.jpg?size=small HTTP/1.1 from 203.0.113.7:53442 to www.example.
 ### Header fields
 | Name | Meaning | Since | Example | Manually Verified |
 |---|---|---|---|---|
-| `$http_name` | any request header | - | `$http_user_agent` -> `curl/8.5.0` | false |
-| `$host` | request-line host / Host header / server name | - | `www.example.com` | false |
+| `$http_name` | any request header | - | `$http_user_agent` -> `curl/8.5.0` | true |
+| `$host` | request-line host / Host header / server name | - | `www.example.com` | true |
 | `$content_type` | Content-Type header | - | `application/json` | false |
-| `$content_length` | Content-Length header | - | `512` | false |
+| `$content_length` | Content-Length header | - | `512` | true |
 | `$cookie_name` | the named cookie | - | `$cookie_session_id` -> `abc123` | false |
 
 ### Client / connection
 | Name | Meaning | Since | Example | Manually Verified |
 |---|---|---|---|---|
-| `$remote_addr` | client address | - | `203.0.113.7` | false |
+| `$remote_addr` | client address | - | `203.0.113.7` | true |
 | `$binary_remote_addr` | client address, 4/16 raw bytes | - | `\xcb\x00\x71\x07` (binary, log/cache-key use) | false |
 | `$remote_port` | client port | - | `53442` | false |
 | `$remote_user` | Basic auth user | - | `alice` | false |
@@ -59,7 +59,7 @@ GET /photos/%63at.jpg?size=small HTTP/1.1 from 203.0.113.7:53442 to www.example.
 ### Server side
 | Name | Meaning | Since | Example | Manually Verified |
 |---|---|---|---|---|
-| `$scheme` | `http` or `https` | - | `https` | false |
+| `$scheme` | `http` or `https` | - | `https` | true |
 | `$server_name` | matched server name | - | `www.example.com` | false |
 | `$hostname` | machine hostname | - | `web-01` | false |
 | `$server_addr` | address that accepted request | - | `192.0.2.10` | false |
