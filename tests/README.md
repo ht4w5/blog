@@ -205,3 +205,13 @@ directory and blogroll):
 | `list-filter.spec.ts` — without JavaScript the blogroll page is the plain complete list with no filter control | post-review maintainer feedback (filter box on the list pages) |
 | `site-directory.test.mjs` — the built site directory ships the filter bar hidden for its script to reveal | post-review maintainer feedback (filter box on the list pages) |
 | `blogroll.test.mjs` — the built blogroll page ships the filter bar hidden for its script to reveal | post-review maintainer feedback (filter box on the list pages) |
+
+Rows for the styling-fixes spec's markdown tables (the Covers column names
+the spec slug to keep the ticket numbers unambiguous):
+
+| Test | Covers |
+| --- | --- |
+| `markdown-tables.spec.ts` — a wide table never makes the page drift sideways at phone width | styling-fixes ticket 02 checklist item 4; user stories 5, 6 |
+| `markdown-tables.spec.ts` — every column of a wide table is reachable by scrolling its own region | styling-fixes ticket 02 checklist items 4, 5 (semantics guarded by the role-based table and header locators); user stories 5, 7, 15 |
+| `markdown-tables.spec.ts` — table cells carry grid borders and zebra stripes tied to the site's own design tokens | styling-fixes ticket 02 checklist items 1, 3; user stories 1, 3 |
+| `markdown-tables.spec.ts` — the table borders and zebra stripes hold in dark mode too | styling-fixes ticket 02 checklist item 6; user story 9 |
