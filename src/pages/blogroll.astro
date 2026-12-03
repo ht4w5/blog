@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { blogrollEntries } from '../data/blogroll';
+import { externalLinkAttrs } from '../utils/links';
+import { letterAvatar } from '../utils/letter-avatar';
+
+// Blogroll links follow the shared external-link policy (src/utils/links.ts):
+// a blog's absolute address opens in a new tab with safe rel attributes.
+---
+
+<BaseLayout title="Blogroll" description="Other people's blogs, worth pointing at.">
+  <h1>Blogroll</h1>
+  <p>Collection of other people's blogs.</p>
+
+  {/* Ships hidden: the filtering script below reveals it as its first act,
+      so a visitor without JavaScript gets the plain complete list and no dead
+      filter control. The bar is the nav links' plain-text-with-brackets
+      style: literal brackets around a plain input. */}
+  <span class="filter-bar" hidden><span>[</span><input
+    type="text"
+    class="filter-input"
+    placeholder="filter blogs"
+    aria-label="Filter blogs"
+  /><span>]</span></span>
+
+  {/* Pre-rendered empty-result line, hidden by default: the filtering script
+      shows it in place of the list when nothing matches. */}
+  <p class="no-match" hidden>no blogs match</p>
+
+  <!-- Blogroll entries reuse the post-list look; order comes from the data
+       file. Title, tagline, filter box, and entries, nothing else. An
+       entry's avatar is large and sits to the left of the name and the
+       description; an entry without an avatar of its own leads with a
+       generated initial tile. -->
+  <ul class="post-list">
+    {
+      blogrollEntries.map((entry) => (
+        <li class="post-item blogroll-entry">
+          {/* Plain <img> like the button wall: the entry's own avatar — any
+              address an image element can load, remote or this site's own
+              static assets, no image processing — or a generated initial tile
+              (utils/letter-avatar.ts) when it has none. Deliberately not a
+              Button. */}
+          <img
+            class:list={['blogroll-avatar', { 'blogroll-avatar--generated': !entry.avatar }]}
+            src={entry.avatar ?? letterAvatar(entry.name)}
+            alt={entry.name}
+            width="54"
+            height="54"
+            loading="lazy"
+          />
+          <div class="blogroll-body">
+            <a class="blogroll-name" href={entry.link} {...externalLinkAttrs(entry.link)}>{entry.name}</a>
+            <p class="post-excerpt">{entry.description}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<script>
+  // The blogroll's filter box — the posts page's filter (nav-posts-search
+  // ticket 01) on this list, built on the shared list-filter widget
+  // (scripts/list-filter.ts). Matching is fuzzy over each entry's name and
+  // its description, at the posts filter's threshold.
+  import { setupListFilter, fuzzySearcher } from '../scripts/list-filter';
+
+  const bar = document.querySelector<HTMLElement>('.filter-bar');
+  const input = document.querySelector<HTMLInputElement>('.filter-input');
+  const list = document.querySelector<HTMLElement>('.post-list');
+  const noMatch = document.querySelector<HTMLElement>('.no-match');
+
+  if (bar && input && list && noMatch) {
+    const entries = [...document.querySelectorAll<HTMLElement>('.post-item')].map((el, i) => ({
+      el,
+      id: String(i),
+      name: el.querySelector('a')?.textContent?.trim() ?? '',
+      description: el.querySelector('p')?.textContent?.trim() ?? '',
+    }));
+
+    setupListFilter({
+      bar,
+      input,
+      list,
+      noMatch,
+      entries,
+      search: fuzzySearcher(entries, ['name', 'description']),
+    });
+  }
+</script>

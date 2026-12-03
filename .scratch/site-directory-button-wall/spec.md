@@ -98,3 +98,6 @@ Three problems on the blog, from a reader's and maintainer's perspective:
 - Amended after maintainer review: (1) the homepage button wall is introduced by a plain separator instead of a `buttons` heading; (2) the link-to-me box was removed entirely; (3) the CC BY-NC-SA badge stays in the footer like before instead of becoming a wall button — the migration covers the remaining three badges; (4) in the site directory, `href` and `label` are merged: the URL itself is the label, rendered in monospace.
 
 - Amended after maintainer review: the site directory's route and header-nav label are renamed from `/paths`/`[paths]` to `/dirs`/`[dirs]`, since the glossary avoids "paths page".
+- Post-review maintainer amendment: the site directory page carries the posts page's
+  fuzzy filter box (shared widget, scripts/list-filter.ts) over each entry's URL label
+  and description; without JavaScript the page remains the plain complete list.

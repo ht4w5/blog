@@ -13,6 +13,17 @@ export function attr(tag, name) {
   return tag.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1] ?? null;
 }
 
+/** Escape text for matching against the rendered HTML source, following
+ * the build's escaping (apostrophes become entities too). */
+export function escapeHtml(text) {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
 export function decodeEntities(text) {
   return text
     .replace(/&lt;/g, '<')
@@ -24,17 +35,55 @@ export function decodeEntities(text) {
 }
 
 /**
- * The text a visitor sees: markup, comments, and script/style contents
- * removed, entities decoded, whitespace collapsed and trimmed. Use it to
- * find or count visible text in document order.
+ * Drop subtrees the markup hides with the `hidden` attribute: a visitor
+ * never sees them even though the markup carries them.
+ */
+function stripHidden(html) {
+  const VOID = new Set([
+    'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+    'link', 'meta', 'param', 'source', 'track', 'wbr',
+  ]);
+  const tagRe = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
+  let out = '';
+  let cursor = 0;
+  let hiddenDepth = 0;
+  const stack = [];
+  for (const m of html.matchAll(tagRe)) {
+    // Keep text and tags of visible subtrees; drop whole hidden subtrees.
+    if (hiddenDepth === 0) out += html.slice(cursor, m.index + m[0].length);
+    cursor = m.index + m[0].length;
+    const [, closing, tag, attrs] = m;
+    const hidden = /(^|\s)hidden(\s|=|$|\/)/.test(attrs);
+    if (closing) {
+      const open = stack.pop();
+      if (open?.hidden) hiddenDepth--;
+    } else {
+      stack.push({ hidden });
+      if (hidden) hiddenDepth++;
+      if (VOID.has(tag.toLowerCase()) || m[0].endsWith('/>')) {
+        const open = stack.pop();
+        if (open?.hidden) hiddenDepth--;
+      }
+    }
+  }
+  if (hiddenDepth === 0) out += html.slice(cursor);
+  return out;
+}
+
+/**
+ * The text a visitor sees: markup, comments, script/style contents, and
+ * markup-hidden (`hidden` attribute) subtrees removed, entities decoded,
+ * whitespace collapsed and trimmed. Use it to find or count visible text in
+ * document order.
  */
 export function visibleText(html) {
   return decodeEntities(
-    html
-      .replace(/<!--[\s\S]*?-->/g, ' ')
-      .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<[^>]*>/g, ' ')
+    stripHidden(
+      html
+        .replace(/<!--[\s\S]*?-->/g, ' ')
+        .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    ).replace(/<[^>]*>/g, ' ')
   )
     .replace(/\s+/g, ' ')
     .trim();
@@ -55,6 +104,26 @@ export function links(html) {
     href: attr(a.attrs, 'href'),
     index: a.index,
   }));
+}
+
+/**
+ * Find an entry's link in the built HTML: the anchor whose visible text is
+ * exactly `label` and whose href is `href`. The site directory labels its
+ * entries with the URL itself (label and href are the same); a list with
+ * display-name labels passes the name as `label`. Returns the anchor's
+ * document position and attributes, or null when there is no such anchor.
+ */
+export function findEntryAnchor(html, label, href) {
+  for (const match of html.matchAll(/<a\s([^>]*)>([^<]*)<\/a>/g)) {
+    const [, attrs, text] = match;
+    if (
+      text.trim() === escapeHtml(label) &&
+      attrs.includes(`href="${escapeHtml(href)}"`)
+    ) {
+      return { index: match.index, attrs };
+    }
+  }
+  return null;
 }
 
 /** Every element id on the page. */

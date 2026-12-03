@@ -302,6 +302,55 @@ hr {
   color: var(--color-accent);
 }
 
+/* Blogroll entry name lines carry the post-item heading's link look without
+   a heading element: the blogroll page's only heading is its title. */
+.blogroll-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.blogroll-name:hover {
+  color: var(--color-accent);
+}
+
+/* Blogroll entries lead with their avatar: large, square, and uniformly
+   rounded, sitting to the left of the name and description. The body's flex
+   basis lets it wrap under the avatar on the narrowest phones. */
+.blogroll-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.blogroll-body {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+/* `display: flex` would out-specify the hidden attribute's UA display:none;
+   re-assert it so the shared list filter can really hide an entry. */
+.blogroll-entry[hidden] {
+  display: none;
+}
+
+/* The avatar's top lines up with the entry title's cap height. */
+.blogroll-avatar {
+  width: 3.375rem;
+  height: 3.375rem;
+  object-fit: cover;
+  border-radius: 0.375rem;
+  flex-shrink: 0;
+  margin-top: 0.475rem;
+}
+
+/* Generated initial tiles are sharp-cornered; a supplied avatar image keeps
+   the rounded look. */
+.blogroll-avatar--generated {
+  border-radius: 0;
+}
+
 .post-date {
   font-family: var(--font-mono);
   font-size: 0.85rem;
@@ -332,12 +381,13 @@ hr {
   color: var(--color-accent);
 }
 
-/* Posts page filter — the nav links' plain-text-with-brackets style (literal
+/* List filter — the filter box shared by the posts, site directory, and
+   blogroll pages: the nav links' plain-text-with-brackets style (literal
    brackets, mono, muted), not a form-control box: one text line spanning the
    content width. The bar ships hidden and is revealed by its script so the
    no-JS page is a plain list; the muted empty-result line follows the same
    contract. */
-.posts-filter-bar {
+.filter-bar {
   display: flex;
   align-items: center;
   width: 100%;
@@ -350,18 +400,18 @@ hr {
 
 /* `display: flex` would out-specify the hidden attribute's UA display:none;
    re-assert it so the bar really ships hidden for the no-JS page. */
-.posts-filter-bar[hidden] {
+.filter-bar[hidden] {
   display: none;
 }
 
 /* Like a hovered nav link, the whole bracket bar answers the caret — and it
    is the focus indication: the input's default ring reads as a floating box
    around plain text and is removed below. */
-.posts-filter-bar:focus-within {
+.filter-bar:focus-within {
   color: var(--color-accent);
 }
 
-.posts-filter {
+.filter-input {
   /* Sized to its text by the page's script (placeholder width when empty). */
   min-width: 0;
   max-width: 100%;
@@ -373,12 +423,12 @@ hr {
   outline: none;
 }
 
-.posts-filter::placeholder {
+.filter-input::placeholder {
   color: var(--color-muted);
   opacity: 1;
 }
 
-.no-posts-match {
+.no-match {
   color: var(--color-muted);
 }
 
@@ -387,7 +437,7 @@ hr {
   display: inline-flex;
   gap: 0.35rem;
   flex-wrap: wrap;
-  margin-top: 0.35rem;
+  margin-top: 0.475rem;
 }
 
 .tag-pill {
