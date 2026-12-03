@@ -1,6 +1,6 @@
 # Spec: markdown table styling + Tag pill sizing
 
-Status: ready-for-agent
+**Status:** resolved
 
 ## Problem Statement
 
@@ -133,3 +133,8 @@ site shares one consistent scale.
   free of edits.
 - Only one content file currently contains tables (the nginx post, six tables,
   one with five columns), so post-edit content is a stable, minimal test source.
+
+## Comments
+
+- Implemented on `styling-fixes-integration`; tickets 01–03 all resolved. Two-axis code review (Standards + Spec) run against `main`; all findings fixed in `ac975ef` (merged `aa9a5f8`). Adjudications and suppressions: `table { width: max-content; min-width: 100% }` and the `.table-scroll` margin kept despite not being literally in the spec — `max-content` is the machinery that produces the overflow the scroll container exists for and `min-width: 100%` keeps narrow tables at content width; the review's scope-creep flags on both are overruled on that basis. The wrapper gained `role="region"` + `aria-label` + `tabindex="0"` in the fix pass — a scrollable region must be keyboard-scrollable (stories 7/15) and it let the tests drop structural `xpath=..` navigation for role-based locators; the `<table>` itself is untouched. The border-stroke contract is relational against the site's `hr` stroke (same rule, same token) instead of the initial `> 0` literal — the review's worst finding on both axes. The review's duplication findings were deduped into shared helpers/fixtures (`POST_URL`/`POST_TAGS` in `tests/browser/helpers.ts`). A code-block no-drift regression guard was added inside the existing markdown-tables spec (beyond the "two new browser specs" plan, same seam and file) to give checklist item 7 automated teeth; screenshot machinery remains out. User story 8 (CJK legibility) rests on "no table font size" — no CJK table fixture exists and content edits stay out of scope.
+- Follow-up (from the fix-pass merge): Astro caches rendered markdown in `node_modules/.astro/data-store.json` and does not invalidate it on `astro.config.mjs` edits — a stale cache silently dropped the wrapper's new attributes mid-review. `pnpm test`'s build step should clear `node_modules/.astro` after markdown-pipeline config changes, or the test guide should warn about it.

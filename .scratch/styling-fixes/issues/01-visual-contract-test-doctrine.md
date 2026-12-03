@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The test guide states the carve-out: relational computed-style assertions are allowed for visual-contract tests, literal values are not
-- [ ] The carve-out names both permitted relations: against a design token, and against another element
-- [ ] A short example illustrates a compliant relational assertion (e.g. Tag pill scale matching Site nav link scale)
-- [ ] The existing "external behaviour only" doctrine remains intact for everything that is not a visual contract
+- [x] The test guide states the carve-out: relational computed-style assertions are allowed for visual-contract tests, literal values are not
+- [x] The carve-out names both permitted relations: against a design token, and against another element
+- [x] A short example illustrates a compliant relational assertion (e.g. Tag pill scale matching Site nav link scale)
+- [x] The existing "external behaviour only" doctrine remains intact for everything that is not a visual contract
+
+## Answer
+
+Implemented on `styling-fixes/01-visual-contract-test-doctrine` (commit `4017302`, fast-forwarded into `styling-fixes-integration`). `tests/README.md`'s "What to assert" section gains the carve-out paragraph: visual-contract tests may assert computed styles only relationally — against a design token or against another element — never against literal values, with a short compliant example (Tag pill scale matched to Site nav link scale rather than `0.875rem`; table cell border matched to the border token rather than a hex code) and a closing sentence keeping the "external behaviour only" doctrine intact for everything else. The guide names the tokens generically so it survives token renames.
