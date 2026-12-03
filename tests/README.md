@@ -213,6 +213,7 @@ the spec slug to keep the ticket numbers unambiguous):
 | --- | --- |
 | `markdown-tables.spec.ts` — a wide table never makes the page drift sideways at phone width | styling-fixes ticket 02 checklist item 4; user stories 5, 6 |
 | `markdown-tables.spec.ts` — every column of a wide table is reachable by scrolling its own region | styling-fixes ticket 02 checklist items 4, 5 (semantics guarded by the role-based table and header locators); user stories 5, 7, 15 |
+| `markdown-tables.spec.ts` — a wide code block keeps scrolling inside its own element and the page never drifts | styling-fixes ticket 02 checklist item 7; user story 11 |
 | `markdown-tables.spec.ts` — table cells carry grid borders and zebra stripes tied to the site's own design tokens | styling-fixes ticket 02 checklist items 1, 3; user stories 1, 3 |
 | `markdown-tables.spec.ts` — the table borders and zebra stripes hold in dark mode too | styling-fixes ticket 02 checklist item 6; user story 9 |
 
