@@ -26,6 +26,10 @@ test.use({ viewport: DESKTOP });
 // the newest-first order.
 const NEWEST_TEN = Array.from({ length: 10 }, (_, i) => fixtureTitle(FIXTURE_COUNT - i));
 
+// The site's own published posts that ride along with the fixtures in the
+// complete list.
+const REAL_POST_COUNT = 3;
+
 let site: FixtureSite | undefined;
 
 test.beforeAll(async () => {
@@ -70,7 +74,7 @@ test('the [all posts] link opens the complete list, including the capped posts',
   await expect(page).toHaveURL(/\/posts$/);
 
   // The complete list: every fixture post, newest first, nothing capped.
-  await expect(postLinks(page)).toHaveCount(FIXTURE_COUNT + 2);
+  await expect(postLinks(page)).toHaveCount(FIXTURE_COUNT + REAL_POST_COUNT);
   const all = await postLinks(page).allTextContents();
   expect(all.slice(0, FIXTURE_COUNT)).toEqual(
     Array.from({ length: FIXTURE_COUNT }, (_, i) => fixtureTitle(FIXTURE_COUNT - i))
