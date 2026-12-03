@@ -3,7 +3,7 @@ title: "Nginx Variable Language Summary"
 date: 2026-12-03
 description: "An incomplete list of Nginx variable names and their meanings."
 tags: ["Nginx", "Sysadmin"]
-draft: true
+draft: false
 ---
 
 >Pinned to Nginx `1.31.10`. Source: https://nginx.org/en/docs.
