@@ -13,7 +13,11 @@ export default defineConfig({
   // before the tests and tears it down afterwards. Requires a built dist/,
   // which `pnpm test` produces as its first step.
   webServer: {
-    command: `pnpm run preview --port ${PORT}`,
+    // `--ignore-lock`: a one-off foreground server Playwright can supervise
+    // and tear down. Astro 7.4+ backgrounds `preview` when it detects a coding
+    // agent (withastro/astro#17903), which would make this process exit early
+    // and leave a tracked background server behind.
+    command: `pnpm run preview --port ${PORT} --ignore-lock`,
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
   },
