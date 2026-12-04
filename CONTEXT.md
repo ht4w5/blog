@@ -1,6 +1,6 @@
 # CONTEXT.md — ht4w5.github.io
 
-Single-context repo. Vocabulary for domain terms is in [`GLOSSARY.md`](GLOSSARY.md); recorded decisions live in `docs/adr/` (currently none).
+Single-context repo. Vocabulary for domain terms is in [`GLOSSARY.md`](GLOSSARY.md); recorded decisions live in [`docs/adr/`](docs/adr/).
 
 A personal blog built with [Astro](https://astro.build) and hosted on [GitHub Pages](https://pages.github.com).
 

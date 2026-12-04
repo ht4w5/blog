@@ -33,6 +33,10 @@ _Avoid_: back-link, return link, footnote anchor
 The single brand color used for links and interactive affordances.
 _Avoid_: link color, brand color, theme color
 
+**Syntax theme**:
+The stock Solarized colour scheme — one variant per site theme — that colours code tokens in fenced code blocks.
+_Avoid_: code colors, highlight theme, code palette
+
 **Site nav**:
 The persistent top bar of every page, containing the site title and the bracket bar of nav links — [home], [posts], [about], [tags], [dirs], [blogroll], [feed] — with the theme toggle as the final bracket item.
 _Avoid_: header, navbar, menu
