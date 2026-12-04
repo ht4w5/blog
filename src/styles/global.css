@@ -148,6 +148,31 @@ pre code {
   font-size: 0.85em;
 }
 
+/* Fenced code blocks: stock Solarized token colours
+   (solarized-light / solarized-dark), unmodified. Shiki emits both palettes as
+   --shiki-light… / --shiki-dark… variables on every token; the site's theme
+   chooses which set is referenced, resolving exactly like the tokens above so
+   code and chrome never disagree. The block keeps the --color-code-bg surface
+   (the `pre` rule above) instead of the themes' own base3/base03 backgrounds —
+   a same-luminance swap costing ~0.2:1 contrast per token — and the token
+   colours ship as authored, known sub-AA exceptions included. */
+pre.astro-code,
+pre.astro-code span {
+  color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) pre.astro-code,
+  :root:not([data-theme="light"]) pre.astro-code span {
+    color: var(--shiki-dark);
+  }
+}
+
+:root[data-theme="dark"] pre.astro-code,
+:root[data-theme="dark"] pre.astro-code span {
+  color: var(--shiki-dark);
+}
+
 img {
   max-width: 100%;
   height: auto;

@@ -49,6 +49,15 @@ export default defineConfig({
   outDir: process.env.ASTRO_OUT_DIR ?? 'dist',
   integrations: [sitemap()],
   markdown: {
+    // Solarized syntax themes: stock token colours, unmodified. Both palettes
+    // are emitted as --shiki-light… / --shiki-dark… variables with no inline
+    // default; global.css resolves them through the same light/dark mechanisms
+    // as the site tokens and keeps the --color-code-bg surface instead of the
+    // themes' own base3/base03 backgrounds.
+    shikiConfig: {
+      themes: { light: 'solarized-light', dark: 'solarized-dark' },
+      defaultColor: false,
+    },
     processor: unified({
       rehypePlugins: [
         rehypeSlug,
