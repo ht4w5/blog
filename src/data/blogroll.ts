@@ -25,4 +25,10 @@ export const blogrollEntries = [
     link: 'https://huizm.cn',
     description: "Huizm's homepage.",
   },
+  {
+    name: 'Torin\'s Stellafield',
+    link: 'https://stellafield.net',
+    description: 'The City and the Stars.',
+    avatar: '/blogroll/stellafield.svg',
+  }
 ] satisfies BlogrollEntry[];
