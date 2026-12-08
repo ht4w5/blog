@@ -53,5 +53,11 @@ export const buttons: ButtonEntry[] = [
     alt: 'huizm\'s homepage',
     imageSrc: '/buttons/huizm.png',
     href: 'https://huizm.cn',
+  },
+  {
+    id: 'stellafield',
+    alt: 'Torin\'s Stellafield',
+    imageSrc: '/buttons/stellafield.png',
+    href: 'https://stellafield.net',
   }
 ];
