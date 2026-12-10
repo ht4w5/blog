@@ -34,8 +34,10 @@ Note that on Linux `syscall.SIGTERM` is usually non-enforcing leaving unlimited 
 
 ### Application Identity
 
-Universal boilerplate package for application identity. Most values are injected with linker flags.
+Universal boilerplate package for application identity. Most values are injected via linker flags.
 
+
+`internal/identity.go`:
 ```go
 package identity
 
@@ -78,6 +80,8 @@ func Summary() string { return summary }
 func UserAgent() string { return userAgent }
 ```
 
+Makefile snippet:
+
 ```make
 BINARY := bin/main
 MODULE := example.com/module
@@ -98,15 +102,17 @@ build:
 	go build -trimpath -ldflags "$(LDFLAGS)" -o $(BINARY) .
 ```
 
+Example values:
+
 ```text
 app
 0.1.1
-e84c8c4-dirty
+e85c8c4-dirty
 2026-12-10T19:44:53Z
 true
 true
 go1.27.4
 linux/amd64
-app 0.1.1 e84c8c4-dirty 2026-12-10T19:44:53Z (go1.27.4 linux/amd64)
-app/0.1.1 (linux; amd64) go1.27.4 commit/e84c8c4-dirty
+app 0.1.1 e85c8c4-dirty 2026-12-10T19:44:53Z (go1.27.4 linux/amd64)
+app/0.1.1 (linux; amd64) go1.27.4 commit/e85c8c4-dirty
 ```
